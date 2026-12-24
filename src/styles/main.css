@@ -934,19 +934,23 @@ header {
 }
 
 .scene {
-    background: url(/assets/buddy-CW-5mRYf.webp) 50%/100% 100%;
+    background: url(/assets/hero-scene.jpg) 65% 50%/cover no-repeat;
     width: 100%;
-    height: 90%;
-    animation: 10s ease-in-out infinite alternate drift;
-    inset: 10% 0 auto auto;
+    height: 100%;
+    animation: 14s ease-in-out infinite alternate drift;
+    inset: 0;
     -webkit-mask-image: linear-gradient(#0000, #000 6%);
     mask-image: linear-gradient(#0000, #000 6%)
 }
 
-.scene svg {
-    width: 100%;
-    height: 100%
-}
+.heroScanFx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.heroScanFx:before{content:"";position:absolute;width:clamp(240px,34vw,520px);aspect-ratio:1;right:9%;top:17%;border-radius:50%;background:radial-gradient(circle,transparent 43%,#71f8ff24 44%,transparent 45%,transparent 58%,#806bff25 59%,transparent 60%);animation:heroOrbit 16s linear infinite}
+.heroScanFx:after{content:"";position:absolute;width:clamp(200px,28vw,430px);aspect-ratio:1;right:13%;top:22%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 76%,#62efff08 82%,#62efff62 92%,transparent 100%);mask:radial-gradient(circle,transparent 48%,#000 50%,#000 51%,transparent 53%);animation:heroOrbit 8s linear infinite}
+.heroScanFx span{position:absolute;right:22%;top:67%;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#62efff;box-shadow:0 0 0 8px #62efff35,0 0 30px 12px #62efffbd;animation:heroBeacon 2.2s ease-in-out infinite}
+.heroScanFx i{position:absolute;right:13%;top:69%;width:clamp(170px,24vw,350px);height:1px;transform:rotate(-24deg);transform-origin:right center;background:linear-gradient(90deg,transparent,#6efaffaa,transparent);filter:drop-shadow(0 0 8px #6efaff);animation:heroSweep 3.8s ease-in-out infinite}
+@keyframes heroOrbit{to{transform:rotate(360deg)}}
+@keyframes heroBeacon{50%{box-shadow:0 0 0 16px #62efff12,0 0 42px 18px #62efffdb;transform:scale(1.18)}}
+@keyframes heroSweep{0%,100%{opacity:.22}50%{opacity:1}}
 
 header:after {
     background: linear-gradient(90deg, #fafbff 0%, #fafbffbb 28%, #0000 56%), linear-gradient(#fff, #0000 19%)
@@ -1980,13 +1984,7 @@ dialog img.pilotLogo {
     }
 }
 
-.scene.pilotReady {
-    background-image: url(/assets/map-base-Deh6w6ZF.webp)
-}
-
-.scene:not(.pilotReady) svg {
-    visibility: hidden
-}
+@media (prefers-reduced-motion:reduce){.heroScanFx:before,.heroScanFx:after,.heroScanFx span,.heroScanFx i{animation:none}.heroScanFx:after{opacity:.35}}
 
 #platform #agents {
     grid-template-columns: minmax(245px, 24%) minmax(0, 1fr);
