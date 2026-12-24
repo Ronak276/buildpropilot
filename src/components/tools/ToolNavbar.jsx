@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { PlatformMenu } from '@/components/PlatformMenu';
@@ -25,7 +25,7 @@ export function ToolNavbar() {
         className="tp-shell flex h-[79px] items-center justify-between gap-4"
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
       >
-        <Link to="/" className="max-lg:mr-auto">
+        <Link to="/" className="shrink-0 max-lg:mr-auto">
           <img
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot home"
@@ -46,17 +46,32 @@ export function ToolNavbar() {
             <Link
               key={link.label}
               to={link.to}
-              className="py-3 text-[15px] font-medium tracking-tight transition-colors hover:text-primary lg:py-2"
+              className="whitespace-nowrap py-3 text-[15px] font-medium tracking-tight transition-colors hover:text-primary lg:py-2"
             >
               {link.label}
             </Link>
           ))}
-        </div>
-        <Button asChild className="h-12 bg-foreground px-4 text-[15px] hover:bg-foreground/90 sm:px-6">
-          <Link to="/contact">
-            Book a demo <ArrowUpRight aria-hidden="true" className="max-sm:hidden" />
+          <Link
+            to="/signup"
+            className="py-3 text-[15px] font-semibold text-primary sm:hidden"
+          >
+            Create your account →
           </Link>
-        </Button>
+        </div>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <Link
+            to="/signup"
+            className="group hidden sm:inline-flex h-12 items-center gap-2 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-[14px] font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_#414bf94d] hover:text-white hover:brightness-110 lg:px-5 lg:text-[15px]"
+          >
+            Create your account
+            <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+          <Button asChild className="h-10 bg-foreground px-3 text-[13px] whitespace-nowrap hover:bg-foreground/90 sm:h-12 sm:px-6 sm:text-[15px]">
+            <Link to="/contact">
+              Book a demo <ArrowUpRight aria-hidden="true" className="max-sm:hidden" />
+            </Link>
+          </Button>
+        </div>
         <button
           type="button"
           aria-expanded={open}

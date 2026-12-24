@@ -75,6 +75,7 @@
 @layer base {
   .tool-page {
     min-height: 100svh;
+    overflow-x: clip;
     background: var(--tp-background);
     color: var(--tp-foreground);
     font-family: 'Inter Variable', sans-serif;
@@ -164,11 +165,11 @@
   }
 
   .tp-h1 {
-    font-size: clamp(44px, 4.8vw, 78px);
+    font-size: clamp(34px, 4.8vw, 78px);
   }
 
   .tp-h2 {
-    font-size: clamp(40px, 4.8vw, 84px);
+    font-size: clamp(32px, 4.8vw, 84px);
   }
 
   .tp-lead {

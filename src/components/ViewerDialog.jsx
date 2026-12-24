@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { saveContact, saveSignup } from '../data/adminStorage';
-import { FEATURES, TOUR_INDICES } from '../data/features';
+import { FEATURES } from '../data/features';
 
 const PROCESSING_STEPS = [
   'Locating the parcel',
@@ -16,12 +16,9 @@ export function ViewerDialog({
   onEditAddress,
   onStartProcessing,
   onFinishProcessing,
-  onExplorePlatform,
 }) {
   const dialogRef = useRef(null);
   const skipBtnRef = useRef(null);
-  const [tourStep, setTourStep] = useState(0);
-  const [tourPlaying, setTourPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
 
   // Open/close native <dialog>
@@ -32,28 +29,10 @@ export function ViewerDialog({
     if (modalState) {
       if (!dlg.open) dlg.showModal();
       dlg.scrollTop = 0;
-      if (modalState.type === 'tour') {
-        setTourStep(0);
-        setTourPlaying(!reducedMotion);
-      }
     } else if (dlg.open) {
       dlg.close();
     }
-  }, [modalState, reducedMotion]);
-
-  // Tour auto-advance
-  useEffect(() => {
-    if (modalState?.type !== 'tour' || !tourPlaying) return;
-    const id = setTimeout(() => {
-      if (tourStep === 4) {
-        setTourPlaying(false);
-        setTourStep(0);
-      } else {
-        setTourStep((s) => s + 1);
-      }
-    }, 5500);
-    return () => clearTimeout(id);
-  }, [modalState, tourStep, tourPlaying]);
+  }, [modalState]);
 
   // Processing progress animation
   useEffect(() => {
@@ -130,49 +109,6 @@ export function ViewerDialog({
             <button className="primary">Create email draft ↗</button>
             <p>Send the draft from your email app to request a time.</p>
           </form>
-        </>
-      );
-    }
-
-    if (modalState.type === 'tour') {
-      const feature = FEATURES[TOUR_INDICES[tourStep]];
-      const imgSrc =
-        tourStep % 2
-          ? '/assets/home-DSk4Nbnm.webp'
-          : '/assets/plan-Djl_KUBy.webp';
-      return (
-        <>
-          <small>Overview &nbsp; {tourStep + 1} / 5</small>
-          <div className="film">
-            <img src={imgSrc} alt="" />
-          </div>
-          <h3>{feature[1]}</h3>
-          <p>{feature[3]}</p>
-          <div className="actions">
-            <button
-              id="prev"
-              disabled={tourStep === 0}
-              onClick={() => setTourStep((s) => s - 1)}
-            >
-              ← Back
-            </button>
-            <button id="play" onClick={() => setTourPlaying((p) => !p)}>
-              {tourPlaying ? 'Pause' : 'Play'}
-            </button>
-            <button
-              className="primary"
-              id="forward"
-              onClick={() => {
-                if (tourStep === 4) {
-                  onExplorePlatform();
-                } else {
-                  setTourStep((s) => s + 1);
-                }
-              }}
-            >
-              {tourStep === 4 ? 'Explore' : 'Next →'}
-            </button>
-          </div>
         </>
       );
     }

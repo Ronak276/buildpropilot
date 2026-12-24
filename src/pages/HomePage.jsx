@@ -6,8 +6,10 @@ import { ContactSection } from '../components/ContactSection';
 import { FaqSection, Footer } from '../components/FaqAndFooter';
 import { FeasibilityReport } from '../components/FeasibilityReport';
 import { HeaderHero } from '../components/HeaderHero';
+import { OverviewVideo } from '../components/OverviewVideo';
 import { PlatformSection } from '../components/PlatformSection';
 import { PricingSection } from '../components/PricingSection';
+import { VideoSection } from '../components/VideoSection';
 import { ViewerDialog } from '../components/ViewerDialog';
 import { WorkflowSection } from '../components/WorkflowSection';
 
@@ -36,6 +38,7 @@ export function HomePage() {
   );
   const [activeFeature, setActiveFeature] = useState(16);
   const [modalState, setModalState] = useState(null);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   const parcelInputRef = useRef(null);
   const scrollToFeatureRef = useRef(null);
@@ -160,13 +163,15 @@ export function HomePage() {
         onOpenDemo={() => setModalState({ type: 'demo' })}
         onOpenContact={openContactPage}
         onOpenSignup={openSignupPage}
-        onOpenTour={() => setModalState({ type: 'tour' })}
+        onOpenTour={() => setVideoOpen(true)}
         onOpenFeature={handleJumpToFeature}
         onSubmitAddress={(address) =>
           setModalState({ type: 'signup', address })
         }
         parcelInputRef={parcelInputRef}
       />
+
+      <VideoSection reducedMotion={reducedMotion} blocked={videoOpen} />
 
       <main>
         <PlatformSection
@@ -201,11 +206,9 @@ export function HomePage() {
           setModalState({ type: 'processing', address })
         }
         onFinishProcessing={handleFinishProcessing}
-        onExplorePlatform={() => {
-          setModalState(null);
-          document.querySelector('#platform')?.scrollIntoView();
-        }}
       />
+
+      <OverviewVideo open={videoOpen} onClose={() => setVideoOpen(false)} />
 
       <FeasibilityReport
         address={reportState.address}

@@ -41,11 +41,11 @@ function markSeen() {
   }
 }
 
-/** True while the visitor is typing, or has another window or menu open. */
+/** True while the visitor is typing, watching the film, or has another window or menu open. */
 function isBusy() {
   return Boolean(
     document.activeElement?.matches('input, textarea, select') ||
-      document.querySelector('dialog[open], [role="dialog"], #links.open, #tool-menu.grid')
+      document.querySelector('dialog[open], [role="dialog"], video[data-watching], #links.open, #tool-menu.grid')
   );
 }
 

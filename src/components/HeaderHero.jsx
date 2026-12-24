@@ -221,7 +221,7 @@ export function HeaderHero({
       </div>
 
       <nav>
-        <a className="brand" href="#top">
+        <a className="brand shrink-0" href="#top">
           <img className="pilotLogo" src="/buildpropilot-logo.svg" alt="BuildProPilot" />
         </a>
         <div
@@ -242,10 +242,33 @@ export function HeaderHero({
           >
             Contact
           </a>
+          <a
+            href="/signup"
+            className="sm:hidden font-semibold text-[#424afa]"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenSignup();
+            }}
+          >
+            Create your account →
+          </a>
         </div>
-        <button className="navcta demo" onClick={onOpenDemo}>
-          Book a demo <Icon name="ArrowUpRight" />
-        </button>
+        <div className="flex items-center gap-2.5 max-[950px]:ml-auto">
+          <a
+            href="/signup"
+            className="group hidden sm:inline-flex h-12 items-center gap-2 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-[14px] font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_#414bf94d] hover:text-white hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-5 lg:text-[15px]"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenSignup();
+            }}
+          >
+            Create your account
+            <Icon name="ArrowRight" className="transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+          <button className="navcta demo max-[950px]:ml-0! whitespace-nowrap" onClick={onOpenDemo}>
+            Book a demo <Icon name="ArrowUpRight" />
+          </button>
+        </div>
         <button
           id="menu"
           aria-label="Toggle navigation"
@@ -285,19 +308,15 @@ export function HeaderHero({
           </button>
         </form>
         <div className="actions">
-          <a
-            href="/signup"
-            className="group inline-flex h-13 items-center gap-2.5 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-[15px] font-semibold sm:px-6 sm:text-base whitespace-nowrap text-white shadow-[0_10px_30px_#414bf94d] hover:text-white hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenSignup();
-            }}
+          <button
+            type="button"
+            className="tour group h-[46px]! sm:h-[50px]! gap-0! border! border-solid! border-[#dfe1fb]! bg-white! p-0! text-[13px]! sm:text-[14px]! font-semibold whitespace-nowrap shadow-[0_6px_20px_#36318c0d] transition-colors hover:border-primary! hover:text-primary! focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            onClick={onOpenTour}
           >
-            Create your account
-            <Icon name="ArrowRight" className="transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
-          <button type="button" className="tour whitespace-nowrap" onClick={onOpenTour}>
-            <Icon name="CirclePlay" /> Watch overview
+            <span className="grid h-full w-11 sm:w-12 place-items-center bg-linear-135 from-[#424afa] to-[#7940ef] text-white">
+              <Icon name="Play" className="size-4! fill-current transition-transform duration-300 group-hover:scale-115" />
+            </span>
+            <span className="px-4 sm:px-5">Watch overview</span>
           </button>
         </div>
       </div>

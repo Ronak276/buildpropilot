@@ -212,5 +212,3 @@ export const PILOT_NOTES = [
   'Permit review is the next milestone. Confirm approval before booking work.',
   'An extra $5,000 in costs would close the projected gap.',
 ];
-
-export const TOUR_INDICES = [10, 11, 3, 12, 16];
