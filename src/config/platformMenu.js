@@ -7,15 +7,15 @@ import { HOMEOWNER_TOOLS } from './homeownerTools';
  * When a page is ready, add `to: '/agents/...'` to its line here.
  */
 const AGENT_TOOLS = [
-  { featureIndex: 10 },
-  { featureIndex: 11 },
-  { featureIndex: 2 },
-  { featureIndex: 17 },
-  { featureIndex: 15 },
-  { featureIndex: 0 },
-  { featureIndex: 3 },
-  { featureIndex: 7 },
-  { featureIndex: 9 },
+  { featureIndex: 10, to: '/agents/address-and-zoning' },
+  { featureIndex: 11, to: '/agents/build-options' },
+  { featureIndex: 2, to: '/agents/property-feasibility' },
+  { featureIndex: 17, to: '/agents/cost-and-return-analysis' },
+  { featureIndex: 15, to: '/agents/property-shortlist' },
+  { featureIndex: 0, to: '/agents/document-analysis' },
+  { featureIndex: 3, to: '/agents/renovation-estimates' },
+  { featureIndex: 7, to: '/agents/listing-schedule' },
+  { featureIndex: 9, to: '/agents/property-reports' },
 ];
 
 /** The two groups in the Platform menu. */

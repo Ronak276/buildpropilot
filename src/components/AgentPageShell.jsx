@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { PlatformMenu } from './PlatformMenu';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { Footer } from './FaqAndFooter';
-import { AGENT_CATEGORIES } from '../data/agentPages';
+import { AGENT_CATEGORIES, AGENT_FAQS } from '../data/agentPages';
 import { Icon } from './Icon';
 
 export function AgentPageShell({
@@ -14,8 +16,11 @@ export function AgentPageShell({
   children,
 }) {
   const [quickAddress, setQuickAddress] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const compactMenu = !useMediaQuery('(min-width: 1024px)');
   const current =
     AGENT_CATEGORIES.find((c) => c.slug === activeSlug) || AGENT_CATEGORIES[0];
+  const faqs = AGENT_FAQS[activeSlug] || [];
 
   useEffect(() => {
     document.title = `${current.title} — Real estate agents | BuildProPilot`;
@@ -34,84 +39,94 @@ export function AgentPageShell({
 
   return (
     <div className="agentPage">
-      <nav className="agentNav">
-        <a
-          className="brand"
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onBack();
-          }}
-        >
-          <img
-            className="pilotLogo"
-            src="/buildpropilot-logo.svg"
-            alt="BuildProPilot"
-          />
-        </a>
-        <div id="links">
+      <div className="agentNavWrap">
+        <nav className="agentNav" aria-label="Main">
           <a
-            href="/#platform"
+            className="brand"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               onBack();
             }}
           >
-            Platform
+            <img
+              className="pilotLogo"
+              src="/buildpropilot-logo.svg"
+              alt="BuildProPilot"
+            />
           </a>
-          <a
-            href="/#agents"
-            onClick={(e) => {
-              e.preventDefault();
-              onBack();
-            }}
+          <div
+            id="links"
+            className={menuOpen ? 'open' : undefined}
+            onClick={() => setMenuOpen(false)}
           >
-            Property tools
-          </a>
-          <a
-            href="/#workflow"
-            onClick={(e) => {
-              e.preventDefault();
-              onBack();
-            }}
+            <PlatformMenu compact={compactMenu} />
+            <a
+              href="/#workflow"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
+            >
+              Daily briefing
+            </a>
+            <a
+              href="/#pricing"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
+            >
+              Pricing
+            </a>
+            <a
+              href="/#faq"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
+            >
+              FAQ
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenContact();
+              }}
+            >
+              Contact
+            </a>
+          </div>
+          <button className="navcta demo" onClick={onOpenDemo}>
+            Book a demo <Icon name="ArrowUpRight" />
+          </button>
+          <button
+            id="menu"
+            type="button"
+            aria-label="Toggle navigation"
+            onClick={() => setMenuOpen((o) => !o)}
           >
-            Daily briefing
-          </a>
-          <a
-            href="/#pricing"
-            onClick={(e) => {
-              e.preventDefault();
-              onBack();
-            }}
-          >
-            Pricing
-          </a>
-          <a
-            href="/#faq"
-            onClick={(e) => {
-              e.preventDefault();
-              onBack();
-            }}
-          >
-            FAQ
-          </a>
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenContact();
-            }}
-          >
-            Contact
-          </a>
-        </div>
-        <button className="navcta demo" onClick={onOpenDemo}>
-          Book a demo <Icon name="ArrowUpRight" />
-        </button>
-      </nav>
+            <Icon name="Menu" />
+          </button>
+        </nav>
+      </div>
 
       <main className="agentMain">
         {children}
+
+        {faqs.length > 0 && (
+          <section className="agentFaqSection" aria-label="Frequently asked questions">
+            <small>FAQ · {current.title}</small>
+            <h2>Common questions.</h2>
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
 
         <section className="agentCtaBanner" aria-label="Get started">
           <div className="agentCtaCopy">

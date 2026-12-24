@@ -5206,7 +5206,8 @@ body:has(#fullBrief[open]) {
 
 /* Dedicated Real Estate Agent pages (/agents/:slug) */
 .agentPage{min-height:100svh;background:linear-gradient(180deg,#f6f8ff 0,#fff 320px);color:var(--ink)}
-.agentNav{height:96px;margin:auto var(--pad);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
+.agentNavWrap{position:sticky;top:0;z-index:40;background:#fffffff0;backdrop-filter:blur(14px);border-bottom:1px solid #e1e6f4;padding:0 var(--pad)}
+.agentNav{height:82px;margin:0;display:flex;align-items:center;justify-content:space-between;position:relative}
 
 .agentMain{width:88%;max-width:1450px;margin:auto;padding-bottom:84px}
 .agentMain section{padding:56px 0;border-bottom:1px solid #e1e6f4}
@@ -5473,7 +5474,7 @@ body:has(#fullBrief[open]) {
 .shortlistCardFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:#516083}
 .shortlistCardFoot strong{color:var(--blue);font-weight:620}
 
-.shortlistDrawer{background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 16px 40px #1a2c630a;position:sticky;top:24px}
+.shortlistDrawer{background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 16px 40px #1a2c630a;position:sticky;top:104px}
 .shortlistStatusRow{margin-bottom:20px}
 .shortlistStatusRow small,.shortlistQuestions small,.shortlistNextBox small{display:block;margin-bottom:8px}
 .shortlistStatusPills{display:flex;flex-wrap:wrap;gap:6px}
@@ -5555,3 +5556,175 @@ body:has(#fullBrief[open]) {
 .shortlistCheckBox{display:grid;place-items:center;width:18px;height:18px;flex:none;border:1.5px solid #9aa8cc;background:#fff;margin-top:1px}
 .shortlistCheckBtn.done .shortlistCheckBox{background:var(--blue);border-color:var(--blue);color:#fff}
 .shortlistCheckBox svg.lucide{width:12px;height:12px;color:#fff;margin:0}
+
+
+/* Document Analysis (/agents/document-analysis) — Skiper17-inspired Sticky Stack + Highlighter */
+.docHeroCard{background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 20px 50px #0c193712}
+.docHeroTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.docHeroTop>span:first-child{font-size:14px;font-weight:650;color:var(--ink)}
+.docHeroExcerpt{display:block;padding:14px 16px;background:#fef3c7;color:#78350f;font-size:14.5px;line-height:1.5;margin-bottom:18px;border-left:3px solid #d97706}
+.docHeroChecks{border-top:1px solid #edf0f7}
+.docHeroChecks>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf0f7;font-size:14px}
+.docHeroChecks span{color:#516083}
+.docHeroChecks strong{color:var(--ink)}
+
+.docStickyStack{display:flex;flex-direction:column;gap:28px;padding-bottom:24px}
+.docStackCard{position:sticky;top:var(--stack-top,96px);background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 20px 50px #0c193712;transform-origin:top center;transition:transform .12s linear;will-change:transform}
+.docStackCardHead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid #edf0f7;margin-bottom:20px}
+.docStackTitle{display:flex;align-items:center;gap:14px}
+.docStackTitle small{display:block;margin-bottom:2px}
+.docStackTitle strong{font-size:18px;letter-spacing:-.03em}
+.docStackBody{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}
+.docStackPaper{background:#f8faff;border:1px solid #e6eaf4;padding:20px;display:flex;flex-direction:column;gap:12px}
+.docStackPaper mark{background:#fef3c7;color:#78350f;padding:10px 12px;font-size:14px;line-height:1.5;border-left:3px solid #d97706}
+.docStackFinding{display:flex;flex-direction:column;justify-content:center}
+.docStackFinding h3{margin:8px 0;font-size:22px;letter-spacing:-.04em}
+.docStackFinding p{margin:0 0 14px;font-size:14.5px;line-height:1.55}
+.docStackAction{background:#eef0ff;border:1px solid #dce1ff;padding:12px 14px;font-size:13.5px;color:var(--ink);line-height:1.45}
+
+.docHighlighterGrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.docPaperPanel{background:#fff;border:1px solid #dfe4f2;padding:26px}
+.docPaperBar{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #edf0f7;margin-bottom:16px;font-size:14px}
+.docPaperBar span{color:#586880;font-size:12px}
+.docPaperLines{display:flex;flex-direction:column;gap:12px}
+.docHighlightBtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;background:#f8faff;border:1px solid #e6eaf4;border-left:3px solid transparent;transform:none}
+.docHighlightBtn:hover{border-color:#c2c9f7;background:#fff;transform:none}
+.docHighlightBtn.active{background:#fef9e7;border-color:#f59e0b;border-left-color:#d97706}
+.docHighlightBtn span{font-size:14px;color:var(--ink);line-height:1.45}
+.docFindingDesc{margin:0 0 20px;font-size:15px;line-height:1.55}
+.docDraftBox{background:#f8faff;border:1px solid #e6eaf4;padding:18px}
+.docDraftHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.docDraftBox p{margin:0;font-size:14px;color:var(--ink);line-height:1.55;font-style:italic}
+.docReviewNote,.renoEstimateNote{margin:0 auto 28px!important;padding:16px 18px!important}
+.docReviewNote p,.renoEstimateNote p{max-width:900px}
+
+/* Renovation Estimates (/agents/renovation-estimates) — Interactive Scope Builder */
+.scopeBuilderGrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.scopeItemsList{display:flex;flex-direction:column;gap:10px}
+.scopeItemBtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;background:#f8faff;border:1px solid #e6eaf4;transform:none}
+.scopeItemBtn:hover{border-color:#b8c2f4;background:#fff;transform:none}
+.scopeItemBtn.active{background:#fff;border-color:var(--blue);box-shadow:0 8px 20px #424afa10}
+.scopeCheck{display:grid;place-items:center;width:20px;height:20px;flex:none;border:1.5px solid #9aa8cc;background:#fff}
+.scopeItemBtn.active .scopeCheck{background:var(--blue);border-color:var(--blue);color:#fff}
+.scopeCheck svg.lucide{width:13px;height:13px}
+.scopeItemInfo{flex:1;min-width:0}
+.scopeItemInfo strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.scopeItemInfo span{display:block;font-size:12px;color:#586880}
+.scopeItemPrice{font-size:15px;color:var(--ink);font-weight:650;white-space:nowrap}
+.scopeGrandTotal{font-size:28px;letter-spacing:-.05em;color:var(--blue)}
+
+@media (width<=1020px){
+    .docStackBody,.docHighlighterGrid,.scopeBuilderGrid{grid-template-columns:1fr}
+    .docStackCard{position:static;transform:none!important}
+}
+
+/* Dark-Navy Allowance Reality Check Strip (Renovation Estimates) */
+.allowanceBand{background:var(--ink);color:#fff;padding:48px!important;margin:16px 0;border-bottom:none!important}
+.allowanceBand .agentSectionHead small{color:#6efaff}
+.allowanceBand .agentSectionHead h2{color:#fff}
+.allowanceBand .agentSectionHead p{color:#b9c4e0}
+
+.allowanceCardsGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.allowanceCard{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:14px;padding:18px;background:#122249;border:1px solid #263968;color:#fff;transition:border-color .2s,background .2s,transform .2s;transform:none}
+.allowanceCard:hover{border-color:#5d76b3;background:#162957;transform:translateY(-2px)}
+.allowanceCard.active{border-color:#6efaff;background:#182d61;box-shadow:0 12px 28px #00000040}
+.allowanceCardTop small{display:block;color:#6efaff;font-size:11px;margin-bottom:4px}
+.allowanceCardTop strong{display:block;font-size:16px;color:#fff;letter-spacing:-.02em;line-height:1.25}
+.allowanceCardBars{display:flex;flex-direction:column;gap:10px;flex:1}
+.allowanceCardBars span{display:block;font-size:11.5px;color:#9aa8cc;margin-bottom:5px}
+.allowanceCardBars b{color:#fff;font-weight:620}
+.allowanceTrackDark{height:7px;background:#09132b;overflow:hidden}
+.allowanceTrackDark i{display:block;height:100%}
+.barCreditDark{background:#5d76b3}
+.barRealDark{background:linear-gradient(90deg,#424afa,#6efaff)}
+.allowanceCardMissed{padding-top:10px;border-top:1px solid #243663;font-size:11.5px;color:#b9c4e0;line-height:1.4}
+.allowanceCardMissed span{color:#6efaff;font-weight:600}
+.allowanceActiveTip{margin-top:0}
+
+@media (width<=1200px){
+    .allowanceCardsGrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (width<=760px){
+    .allowanceBand{padding:28px 18px!important}
+    .allowanceCardsGrid{grid-template-columns:1fr}
+}
+
+
+/* Agent Page FAQs (shared across all 9 agent pages) */
+.agentFaqSection h2{margin:14px 0 28px;font-size:clamp(32px,3.6vw,54px)}
+
+/* Listing Schedule (/agents/listing-schedule) */
+.scheduleHeroCard{background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 20px 50px #0c193712}
+.scheduleMeterTrack{height:10px;background:#edf0f7;overflow:hidden;margin-bottom:20px}
+.scheduleMeterTrack>div{height:100%;background:linear-gradient(90deg,var(--blue),#26ba87);transition:width .3s ease}
+.scheduleHeroSummary{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:16px;border-top:1px solid #edf0f7}
+.scheduleHeroSummary small{display:block;margin-bottom:4px}
+.scheduleHeroSummary strong{font-size:17px;color:var(--ink)}
+
+.scheduleTimeline{display:flex;flex-direction:column;gap:12px}
+.scheduleStepCard{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;text-align:left;padding:20px 22px;background:#fff;border:1px solid #dfe4f2;transition:border-color .2s,box-shadow .2s,transform .2s;transform:none}
+.scheduleStepCard:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 12px 26px #0c19370a}
+.scheduleStepCard.risk{border-left:3px solid #dc2626;background:#fffafa}
+.scheduleStepLeft{display:flex;align-items:flex-start;gap:16px}
+.scheduleStepLeft small{display:block;margin-bottom:4px}
+.scheduleStepLeft strong{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.scheduleStepLeft p{margin:0;font-size:14px;color:#516083;line-height:1.45}
+
+/* Property Reports (/agents/property-reports) — Skiper39-inspired Canvas Hero */
+.reportCanvasHero{position:relative;overflow:hidden;text-align:center;padding:64px 24px!important;background:linear-gradient(180deg,#f6f8ff,#fff)}
+.reportBgCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.reportCanvasInner{position:relative;z-index:2;max-width:860px;margin:auto}
+.reportCanvasInner small{display:inline-flex;background:#eef0ff;border:1px solid #dce1ff;padding:7px 14px}
+.reportCanvasInner h1{font-size:clamp(42px,5vw,76px);margin:20px auto 16px;max-width:15ch}
+.reportCanvasInner p{margin:0 auto;max-width:38em;font-size:clamp(16px,1.25vw,20px)}
+
+.reportBuilderGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.reportActionRow{display:flex;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid #edf0f7}
+.reportActionRow button{flex:1}
+.reportPreviewSheet{background:#fff;border:1px solid #dfe4f2;padding:30px;box-shadow:0 20px 50px #0c193710;display:flex;flex-direction:column;gap:16px}
+.reportPreviewHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid #edf0f7}
+.reportPreviewHead small{display:block;margin-bottom:4px}
+.reportPreviewHead h3{margin:0;font-size:26px;letter-spacing:-.04em}
+.reportPreviewBlock{padding:16px 18px;background:#f8faff;border:1px solid #e6eaf4;border-left:3px solid var(--blue)}
+.reportPreviewBlock.warn{border-left-color:#d97706;background:#fffbeb}
+.reportPreviewBlock strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:6px}
+.reportPreviewBlock p{margin:0;font-size:14px;color:#516083;line-height:1.5}
+.reportEmptyMsg{margin:24px 0;text-align:center;color:#7a86a3;font-size:14px}
+
+@media (width<=1020px){
+    .reportBuilderGrid{grid-template-columns:1fr}
+}
+@media (width<=650px){
+    .scheduleStepCard{flex-direction:column;align-items:flex-start}
+    .reportActionRow{flex-direction:column}
+}
+
+
+/* Listing Schedule progress rail & completed state */
+.scheduleTimelineWrap{display:grid;grid-template-columns:6px 1fr;gap:18px;align-items:stretch}
+.scheduleRail{background:#edf0f7;position:relative;overflow:hidden}
+.scheduleRailFill{width:100%;background:linear-gradient(180deg,var(--blue),#26ba87)}
+.scheduleStepCard.done{background:#f8faff;border-color:#c6cff9}
+.scheduleStepCard.done .agentCheckStep{background:#def6eb;color:#166651}
+.scheduleStepCard.done .agentCheckStep svg{width:16px;height:16px}
+
+
+/* Fixed navbar on homepage across all scrolling */
+header > nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 0 var(--pad);
+    height: 82px;
+    background: #fffffff0;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #e1e6f4;
+}
+
+section[id] {
+    scroll-margin-top: 86px;
+}

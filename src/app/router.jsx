@@ -5,11 +5,22 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RouteErrorPage } from '@/pages/RouteErrorPage';
 import { RootLayout } from './layouts/RootLayout';
 
-/** Route for one tool page. `load` imports the file, `name` is the exported component. */
+/** Route for one homeowner tool page. `load` imports the file, `name` is the exported component. */
 function toolPage(slug, load, name) {
   return {
     path: `/homeowners/${slug}`,
     lazy: async () => ({ Component: (await load())[name] }),
+  };
+}
+
+/** Route for one real estate agent tool page. */
+function agentPage(slug) {
+  return {
+    path: `/agents/${slug}`,
+    lazy: async () => {
+      const { AgentToolPage } = await import('@/pages/AgentToolPage');
+      return { Component: () => <AgentToolPage slug={slug} /> };
+    },
   };
 }
 
@@ -27,6 +38,15 @@ export const router = createBrowserRouter([
       { path: '/contact', element: <FormPage key="contact" contactOnly /> },
       { path: '/signup', element: <FormPage key="signup" signupOnly /> },
       { path: '/admin', element: <FormPage key="admin" /> },
+      agentPage('address-and-zoning'),
+      agentPage('build-options'),
+      agentPage('property-feasibility'),
+      agentPage('cost-and-return-analysis'),
+      agentPage('property-shortlist'),
+      agentPage('document-analysis'),
+      agentPage('renovation-estimates'),
+      agentPage('listing-schedule'),
+      agentPage('property-reports'),
       {
         lazy: async () => ({
           Component: (await import('./layouts/ToolLayout')).ToolLayout,

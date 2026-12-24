@@ -624,3 +624,404 @@ export const SHORTLIST_BENEFITS = [
     desc: 'Mark homes for a second viewing, hold for bids, or archive passed listings so every tour leads to a clear decision.',
   },
 ];
+
+
+export const DOCUMENT_STACK_CARDS = [
+  {
+    num: '01',
+    type: 'Inspection report · Page 8',
+    property: '418 Maple Lane',
+    severity: 'Critical',
+    severityCls: 'danger',
+    excerpt: 'Active moisture staining observed beneath the kitchen sink trap.',
+    finding: 'Repair claimed without proof',
+    detail:
+      'Seller disclosure notes "plumbing repaired," but no licensed plumber invoice or permit sign-off is attached to the file.',
+    followUp: 'Request the paid plumber’s invoice and repair date before removing inspection contingencies.',
+  },
+  {
+    num: '02',
+    type: 'Contractor quote · Roof',
+    property: '724 Oak Street',
+    severity: 'Watch',
+    severityCls: 'warn',
+    excerpt: 'Scope includes architectural shingles, underlayment, and labor.',
+    finding: 'Disposal & hauling excluded',
+    detail:
+      'Tear-off debris hauling and dumpster fees are listed under exclusions, which can add $1,400–$2,200 to the final bill.',
+    followUp: 'Ask the roofer for an all-in revised bid including tear-off disposal before comparing quotes.',
+  },
+  {
+    num: '03',
+    type: 'Insurance certificate · COI',
+    property: '109 Lake Road',
+    severity: 'Critical',
+    severityCls: 'danger',
+    excerpt: 'General liability policy expires July 31; electrical rough-in starts August 15.',
+    finding: 'Coverage gap before start',
+    detail:
+      'The uploaded certificate lapses 15 days before scheduled electrical work begins on site.',
+    followUp: 'Request a renewed certificate naming the property owner and covering the full project window.',
+  },
+  {
+    num: '04',
+    type: 'Seller disclosure · HVAC',
+    property: '215 Cedar Court',
+    severity: 'Verified',
+    severityCls: 'clear',
+    excerpt: 'Heat pump condenser replaced in 2023; 10-year manufacturer warranty transferred.',
+    finding: 'Warranty & permit matched',
+    detail:
+      'Serial number and final mechanical inspection sign-off match the city permit record on file.',
+    followUp: 'No action needed—include warranty transfer paperwork in the closing packet.',
+  },
+];
+
+export const DOCUMENT_HIGHLIGHTS = [
+  {
+    id: 'sink',
+    label: 'Line 14 · Kitchen plumbing',
+    text: 'Moisture reading elevated (24%) at cabinet base; seller states trap was tightened.',
+    findingTitle: 'Unverified plumbing repair',
+    findingBody: 'Moisture readings suggest an active or recent leak. A verbal repair note is not enough for lender or buyer protection.',
+    draft: 'Hi — could you share the plumber’s invoice and date of repair for the kitchen sink noted on page 8 of the inspection?',
+  },
+  {
+    id: 'panel',
+    label: 'Line 29 · Main electrical panel',
+    text: '100A service panel with double-tapped neutral breakers observed in garage.',
+    findingTitle: 'Panel capacity & safety flag',
+    findingBody: 'A 100A panel limits future EV charger or ADU sub-panel additions unless upgraded to 200A.',
+    draft: 'Hi — we’d like a licensed electrician to quote correcting the double-tapped breakers and confirm 200A upgrade feasibility.',
+  },
+  {
+    id: 'roof',
+    label: 'Line 42 · Roof flashing',
+    text: 'Lifted step flashing near chimney; minor granule loss on south-facing slope.',
+    findingTitle: 'Preventive flashing repair',
+    findingBody: 'Caught early, flashing resealing is a low-cost fix; left open, it risks attic moisture.',
+    draft: 'Hi — please confirm if the chimney flashing was addressed or if the seller can provide a $1,200 repair credit.',
+  },
+];
+
+export const RENOVATION_PRESETS = [
+  {
+    id: 'kitchen',
+    name: 'Kitchen remodel',
+    subtitle: '418 Maple Lane · Mid-range finish',
+    allowance: 28000,
+    items: [
+      { id: 'cabs', label: 'Shaker cabinetry & hardware', materials: 9500, labor: 4500, checked: true },
+      { id: 'counters', label: 'Quartz countertops & backsplash', materials: 4800, labor: 2400, checked: true },
+      { id: 'floor', label: 'Subfloor leveling & LVP', materials: 2600, labor: 2200, checked: true },
+      { id: 'plumb', label: 'Sink, disposal & rough-in', materials: 1400, labor: 2100, checked: true },
+      { id: 'appliances', label: 'Appliance package & hookup', materials: 3900, labor: 900, checked: false },
+    ],
+  },
+  {
+    id: 'bath',
+    name: 'Primary bath refresh',
+    subtitle: '215 Cedar Court · Wet-area update',
+    allowance: 18000,
+    items: [
+      { id: 'tile', label: 'Porcelain shower tile & pan', materials: 3400, labor: 4600, checked: true },
+      { id: 'vanity', label: 'Double vanity & quartz top', materials: 2600, labor: 1200, checked: true },
+      { id: 'glass', label: 'Frameless glass enclosure', materials: 1800, labor: 900, checked: true },
+      { id: 'vent', label: 'Exhaust fan & GFCI circuit', materials: 450, labor: 850, checked: true },
+      { id: 'heated', label: 'Radiant heated floor mat', materials: 950, labor: 1100, checked: false },
+    ],
+  },
+  {
+    id: 'roof',
+    name: 'Roof replacement',
+    subtitle: '724 Oak Street · 1,820 ft² footprint',
+    allowance: 12000,
+    items: [
+      { id: 'shingles', label: 'Architectural shingles & ridge vent', materials: 6200, labor: 4100, checked: true },
+      { id: 'underlay', label: 'Ice & water shield + synthetic felt', materials: 1400, labor: 1200, checked: true },
+      { id: 'disposal', label: 'Tear-off & debris hauling', materials: 650, labor: 1350, checked: true },
+      { id: 'gutters', label: 'Seamless aluminum gutters', materials: 1300, labor: 950, checked: false },
+    ],
+  },
+];
+
+
+export const RENOVATION_ALLOWANCE_ROWS = [
+  ['Kitchen refresh', '$15,000 credit', '$28,000 – $38,000', 'Cabinetry, counters & plumbing rough-in'],
+  ['Roof replacement', '$8,500 allowance', '$13,500 – $17,000', 'Tear-off disposal & decking replacement'],
+  ['Primary bath update', '$10,000 credit', '$18,000 – $26,000', 'Waterproofing, tile labor & glass'],
+  ['200A electrical upgrade', '$2,000 credit', '$3,800 – $5,500', 'Permit, meter base & trenching if needed'],
+  ['Subfloor & leveling', 'Often unquoted', '$1,800 – $4,200', 'Joist sistering & moisture barrier'],
+];
+
+export const RENOVATION_PILLARS = [
+  {
+    badge: 'Hard costs',
+    title: 'Materials vs. labor split',
+    items: [
+      ['Supply-only traps', 'Spot when a low quote covers cabinets or tile but excludes installation labor.'],
+      ['Finish tier impact', 'Show buyers how mid-range quartz vs. custom stone shifts the total by 20–30%.'],
+    ],
+  },
+  {
+    badge: 'Exclusions',
+    title: 'Hidden costs to confirm',
+    items: [
+      ['Hauling & permits', 'Verify dumpster fees, city permit charges, and rough-in inspections are included.'],
+      ['Behind-the-wall surprises', 'Flag older galvanized plumbing or uneven subfloors before demo begins.'],
+    ],
+  },
+  {
+    badge: 'Strategy',
+    title: 'Seller credit vs. price cut',
+    items: [
+      ['Cash-to-close relief', 'A $10,000 closing credit frees up cash for Day-1 repairs better than a $10k price drop.'],
+      ['Keep reserve separate', 'Hold 10–15% outside committed contractor bids so change orders don’t stall work.'],
+    ],
+  },
+];
+
+
+export const LISTING_SCHEDULE_MILESTONES = [
+  {
+    id: 'paint',
+    day: 'Mon · May 12',
+    title: 'Paint touch-ups & hardware',
+    owner: 'Handyman · 9:00 AM',
+    status: 'Complete',
+    detail: 'Living room baseboards, front door trim, and cabinet pulls finished.',
+  },
+  {
+    id: 'staging',
+    day: 'Tue · May 13',
+    title: 'Deep clean & staging install',
+    owner: 'Staging team · 10:30 AM',
+    status: 'Complete',
+    detail: 'Primary living, dining, and backyard patio staged before photo day.',
+  },
+  {
+    id: 'photos',
+    day: 'Wed · May 14',
+    title: 'Listing photography & floor plan',
+    owner: 'Media crew · 1:00 PM',
+    status: 'Scheduled',
+    detail: 'Interior, twilight exterior, and laser-measured 2D floor plan.',
+  },
+  {
+    id: 'mls',
+    day: 'Thu · May 15',
+    title: 'MLS draft & disclosure packet',
+    owner: 'Listing agent · 11:00 AM',
+    status: 'Scheduled',
+    detail: 'Upload seller disclosures, inspection summary, and property report.',
+  },
+  {
+    id: 'openhouse',
+    day: 'Sat · May 17',
+    title: 'First open house launch',
+    owner: 'Listing team · 1:00 PM',
+    status: 'Pending',
+    detail: 'Printed property summaries and QR code sign-in ready at entry.',
+  },
+];
+
+export const LISTING_COORDINATION_CARDS = [
+  {
+    badge: 'Trades',
+    title: 'Sequence repairs before photos',
+    desc: 'Never book photography before paint touch-ups and yard cleanup are signed off—Pilot flags overlapping visits automatically.',
+  },
+  {
+    badge: 'Sellers',
+    title: 'One shared pre-listing checklist',
+    desc: 'Give homeowners clear daily expectations for decluttering, utility access, and staging arrival without endless text threads.',
+  },
+  {
+    badge: 'Launch',
+    title: 'Hit MLS live on schedule',
+    desc: 'Keep disclosures, receipts, and media assets tied to the launch timeline so Saturday’s open house starts smoothly.',
+  },
+];
+
+export const PROPERTY_REPORT_TOGGLES = [
+  {
+    id: 'site',
+    label: 'Site plan & setbacks',
+    summary: '7,500 ft² parcel · 20 ft rear setback · 600 ft² ADU zone',
+  },
+  {
+    id: 'budget',
+    label: 'Purchase + remodel math',
+    summary: '$540,000 ask + $35,000 remodel = $575,000 before fees',
+  },
+  {
+    id: 'risks',
+    label: 'Inspection & doc flags',
+    summary: '1 missing plumber’s invoice noted on Inspection p. 8',
+  },
+];
+
+export const AGENT_FAQS = {
+  'address-and-zoning': [
+    {
+      q: 'Are the zoning and setback figures official municipal records?',
+      a: 'They are illustrative planning summaries to help start the conversation. Always verify lot boundaries, easements, and overlays with the local planning department or a licensed surveyor.',
+    },
+    {
+      q: 'Can I check corner lots and shoreline or flood overlays?',
+      a: 'Yes. Address & zoning surfaces corner-lot street-side setbacks, FEMA flood zones, and recorded easement flags so buyers spot constraints before waiving contingencies.',
+    },
+    {
+      q: 'How fast can I pull up a lot summary before a showing?',
+      a: 'Enter any street address in seconds to view parcel size, coverage headroom, and ADU eligibility right on your phone or laptop.',
+    },
+    {
+      q: 'Can I share the zoning snapshot with my buyer or their architect?',
+      a: 'Yes—you can save properties to your account and export a clean, client-ready summary.',
+    },
+  ],
+  'build-options': [
+    {
+      q: 'What is the difference between an attached addition and a detached ADU?',
+      a: 'An attached addition ties into the existing roofline and utilities, while a detached ADU sits separately in the yard with its own utility trenching, setback rules, and rental potential.',
+    },
+    {
+      q: 'Does a garage conversion require replacement parking?',
+      a: 'In many cities, yes—though local ADU rules often waive replacement parking near transit. Pilot flags parking rules so you know to check local code early.',
+    },
+    {
+      q: 'Are the build cost ranges fixed contractor quotes?',
+      a: 'No. They are regional planning ranges based on square footage and scope. Use them to set realistic expectations before requesting itemized contractor bids.',
+    },
+    {
+      q: 'Which option adds the most appraised value?',
+      a: 'Attached additions are typically valued at the same price-per-square-foot as the main home, while detached ADUs add flexible rental or multigenerational appeal.',
+    },
+  ],
+  'property-feasibility': [
+    {
+      q: 'Is the modeled after-repair value (ARV) an appraisal?',
+      a: 'No. It is a planning estimate based on property details and improvement assumptions. Always rely on a licensed appraisal for formal lending or valuation.',
+    },
+    {
+      q: 'Why does Pilot include a 10–15% contingency reserve?',
+      a: 'Older homes frequently reveal hidden plumbing, electrical, or subfloor issues once walls open. Holding a reserve keeps buyers from running out of cash mid-project.',
+    },
+    {
+      q: 'Are closing costs and carrying expenses included in the scorecard?',
+      a: 'The quick feasibility scorecard shows purchase + remodel + reserve before closing fees and financing. Use Cost & return analysis to model soft and holding costs.',
+    },
+    {
+      q: 'How do agents use this during inspection negotiations?',
+      a: 'You can adjust the remodel slider live to show how a newly discovered $20k roof or sewer repair compresses the buyer’s deal margin.',
+    },
+  ],
+  'cost-and-return-analysis': [
+    {
+      q: 'What soft costs should buyers expect beyond contractor bids?',
+      a: 'Typically architectural drawings, structural engineering, city plan-check and permit fees, and 2–4 months of carrying or double-housing costs.',
+    },
+    {
+      q: 'How does the +10% cost overrun stress test help buyers?',
+      a: 'It shows immediately whether a modest material or labor increase would push the total project basis above the neighborhood’s resale ceiling.',
+    },
+    {
+      q: 'Why model a seller credit separately from a price reduction?',
+      a: 'A closing credit reduces the buyer’s cash-to-close immediately, leaving more liquidity on Day 1 for repairs and contractor deposits.',
+    },
+    {
+      q: 'Can I save multiple scenarios for the same address?',
+      a: 'Yes—with a free agent account, you can compare base-case, overrun, and negotiated-credit scenarios side by side.',
+    },
+  ],
+  'property-shortlist': [
+    {
+      q: 'How many properties can I track on a buyer’s shortlist?',
+      a: 'Pro Agent and Brokerage plans support unlimited properties per buyer shortlist, complete with asking price, remodel assumptions, and status tags.',
+    },
+    {
+      q: 'Can I track open inspection questions per home?',
+      a: 'Yes. Each property card keeps its own checklist of missing invoices, pending roofer bids, and setback checks so nothing gets lost between weekend tours.',
+    },
+    {
+      q: 'What statuses are available on the shortlist board?',
+      a: 'You can tag homes as Second viewing, Awaiting bids, Offer prep, or Passed—and filter the board in one click.',
+    },
+    {
+      q: 'Can buyers view the shortlist too?',
+      a: 'Yes, you can export or share a clean property summary after each tour so your client sees the exact same numbers.',
+    },
+  ],
+  'document-analysis': [
+    {
+      q: 'What file types can Pilot AI review?',
+      a: 'Inspection PDFs, seller disclosures, itemized contractor quotes, and contractor insurance certificates.',
+    },
+    {
+      q: 'How does cross-checking catch missing receipts?',
+      a: 'Pilot compares claims in the seller disclosure (such as "sink leak repaired") against attached receipts and flags when proof or dates are missing.',
+    },
+    {
+      q: 'What does Pilot look for in contractor quotes?',
+      a: 'It highlights scope exclusions—like missing demolition, debris hauling, permit fees, or supply-only cabinet pricing—so you can compare bids apples-to-apples.',
+    },
+    {
+      q: 'Does Pilot replace a licensed home inspector or attorney?',
+      a: 'No. Pilot summarizes and flags items for faster review, but licensed inspectors, contractors, and legal counsel should advise on final decisions.',
+    },
+  ],
+  'renovation-estimates': [
+    {
+      q: 'Why split estimates into Materials, Labor, and Reserve?',
+      a: 'Buyers often mistake a supply-only cabinet or tile quote for an installed price. Separating labor and keeping a 10% reserve prevents budget shock.',
+    },
+    {
+      q: 'How accurate are the room presets?',
+      a: 'Presets reflect typical mid-range regional benchmarks for planning. Once a buyer is under contract, replace them with itemized local contractor bids.',
+    },
+    {
+      q: 'How do I use the Allowance Reality Check with a seller?',
+      a: 'Show the realistic installed range alongside common exclusions (like tear-off disposal or subfloor leveling) to justify a fair repair credit.',
+    },
+    {
+      q: 'Can I toggle individual scope items on a phone during a showing?',
+      a: 'Yes—check or uncheck line items live to match the exact rooms your buyer wants to update.',
+    },
+  ],
+  'listing-schedule': [
+    {
+      q: 'How does Pilot prevent photo-day delays?',
+      a: 'It sequences paint touch-ups, staging, and cleaning ahead of photography and flags any overdue trade task 48 hours before media arrival.',
+    },
+    {
+      q: 'Can sellers see their pre-listing checklist?',
+      a: 'Yes—you can share the milestone timeline so homeowners know exactly when trades, stagers, and photographers are scheduled.',
+    },
+    {
+      q: 'What happens if a repair runs late?',
+      a: 'Marking a task At risk immediately highlights downstream milestones (like photography or MLS live) so you can adjust before open house weekend.',
+    },
+    {
+      q: 'Can I reuse the same launch template across listings?',
+      a: 'Yes, save your standard 7-day or 14-day pre-listing sequence and apply it to every new seller onboarding.',
+    },
+  ],
+  'property-reports': [
+    {
+      q: 'What is included in a client-ready property report?',
+      a: 'You can include the parcel/setback diagram, build option comparison, purchase + remodel cost breakdown, and key inspection flags on one clean page.',
+    },
+    {
+      q: 'Can I share a link or export a PDF?',
+      a: 'Yes—every report supports a 1-click Copy share link button as well as Print / Save PDF formatting.',
+    },
+    {
+      q: 'Can I hide sections that aren’t relevant to a specific buyer?',
+      a: 'Yes, toggle individual sections on or off before sharing so turnkey buyers only see what matters to them.',
+    },
+    {
+      q: 'Is my branding included on the report?',
+      a: 'Pro Agent and Brokerage accounts include your contact details and clean client presentation formatting.',
+    },
+  ],
+};
