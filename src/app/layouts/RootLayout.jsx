@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
+import { SignupPopup } from '@/components/SignupPopup';
 
 /**
  * Wraps every page and manages scroll position:
@@ -38,5 +39,10 @@ export function RootLayout() {
     return () => window.removeEventListener('scroll', savePosition);
   }, []);
 
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <SignupPopup />
+    </>
+  );
 }

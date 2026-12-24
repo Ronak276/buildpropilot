@@ -287,14 +287,16 @@ export function HeaderHero({
         <div className="actions">
           <a
             href="/signup"
+            className="group inline-flex h-13 items-center gap-2.5 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-[15px] font-semibold sm:px-6 sm:text-base whitespace-nowrap text-white shadow-[0_10px_30px_#414bf94d] hover:text-white hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
             onClick={(e) => {
               e.preventDefault();
               onOpenSignup();
             }}
           >
-            Sign up to continue
+            Create your account
+            <Icon name="ArrowRight" className="transition-transform duration-300 group-hover:translate-x-1" />
           </a>
-          <button type="button" className="tour" onClick={onOpenTour}>
+          <button type="button" className="tour whitespace-nowrap" onClick={onOpenTour}>
             <Icon name="CirclePlay" /> Watch overview
           </button>
         </div>
