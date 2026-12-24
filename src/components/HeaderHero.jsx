@@ -307,18 +307,6 @@ export function HeaderHero({
             Check feasibility <Icon name="ArrowRight" />
           </button>
         </form>
-        <div className="actions">
-          <button
-            type="button"
-            className="tour group h-[46px]! sm:h-[50px]! gap-0! border! border-solid! border-[#dfe1fb]! bg-white! p-0! text-[13px]! sm:text-[14px]! font-semibold whitespace-nowrap shadow-[0_6px_20px_#36318c0d] transition-colors hover:border-primary! hover:text-primary! focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            onClick={onOpenTour}
-          >
-            <span className="grid h-full w-11 sm:w-12 place-items-center bg-linear-135 from-[#424afa] to-[#7940ef] text-white">
-              <Icon name="Play" className="size-4! fill-current transition-transform duration-300 group-hover:scale-115" />
-            </span>
-            <span className="px-4 sm:px-5">Watch overview</span>
-          </button>
-        </div>
       </div>
 
       <button

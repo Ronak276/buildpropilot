@@ -449,303 +449,330 @@ export function AdminPage({
         </main>
       ) : (
         <main className="adminAuthMain">
-          <div className="adminCard">
-            {!contactOnly && !signupOnly && (
-              <div className="adminTabs" role="tablist">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === 'signup'}
-                  aria-pressed={tab === 'signup'}
-                  onClick={() => {
-                    setTab('signup');
-                    setSubmitted(null);
-                  }}
-                >
-                  Sign up
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === 'contact'}
-                  aria-pressed={tab === 'contact'}
-                  onClick={() => {
-                    setTab('contact');
-                    setSubmitted(null);
-                  }}
-                >
-                  Contact
-                </button>
+          <div className="authSplitGrid">
+            <div className="contactInfo">
+              <small>{tab === 'signup' ? 'BuildProPilot · Free account' : 'Get in touch'}</small>
+              <h2>
+                {tab === 'signup'
+                  ? 'Start planning with clear property numbers.'
+                  : "Let’s talk about your project."}
+              </h2>
+              <p>
+                {tab === 'signup'
+                  ? 'Save feasibility reports, compare renovation scopes, and track buyer shortlists in one place.'
+                  : 'Have a question about pricing, team plans, or a property report? Send us a message and we’ll get back to you.'}
+              </p>
+
+              <div className="contactMeta">
+                <div>
+                  <b>Email</b>
+                  <span>hello@buildpropilot.com</span>
+                </div>
+                <div>
+                  <b>Built for</b>
+                  <span>Homeowners, real estate agents &amp; brokerages</span>
+                </div>
               </div>
-            )}
+            </div>
 
-            {submitted && (
-              <div className="adminNotice" role="status">
-                {submitted}
-              </div>
-            )}
-
-            {errorMsg && (
-              <div
-                className="adminNotice"
-                role="alert"
-                style={{
-                  background: '#fef2f2',
-                  borderColor: '#fecaca',
-                  color: '#b91c1c',
-                }}
-              >
-                {errorMsg}
-              </div>
-            )}
-
-            {tab === 'signup' ? (
-              <form
-                key="signup"
-                className="adminForm"
-                autoComplete="off"
-                noValidate
-                onSubmit={handleSignupSubmit}
-              >
-                <small>BuildProPilot</small>
-                <h1>Create your account</h1>
-                <p>Sign up to access property feasibility tools and project planning.</p>
-
-                <label>
-                  Full name <span className="reqStar">*</span>
-                  <input
-                    type="text"
-                    name="signup_name"
-                    required
-                    autoComplete="off"
-                    placeholder="Enter your name"
-                    className={signupErrors.fullName ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(signupErrors.fullName)}
-                    value={signupName}
-                    onChange={(e) => {
-                      setSignupName(e.target.value);
-                      if (signupErrors.fullName) {
-                        setSignupErrors((prev) => ({ ...prev, fullName: undefined }));
-                      }
+            <div className="adminCard">
+              {!contactOnly && !signupOnly && (
+                <div className="adminTabs" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === 'signup'}
+                    aria-pressed={tab === 'signup'}
+                    onClick={() => {
+                      setTab('signup');
+                      setSubmitted(null);
                     }}
-                  />
-                  {signupErrors.fullName && (
-                    <span className="fieldError" role="alert">
-                      {signupErrors.fullName}
-                    </span>
-                  )}
-                </label>
-
-                <label>
-                  Email address <span className="reqStar">*</span>
-                  <input
-                    type="email"
-                    name="signup_email"
-                    required
-                    readOnly
-                    onFocus={(e) => {
-                      e.currentTarget.readOnly = false;
-                    }}
-                    autoComplete="off"
-                    placeholder="you@example.com"
-                    className={signupErrors.email ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(signupErrors.email)}
-                    value={signupEmail}
-                    onChange={(e) => {
-                      setSignupEmail(e.target.value);
-                      if (signupErrors.email) {
-                        setSignupErrors((prev) => ({ ...prev, email: undefined }));
-                      }
-                    }}
-                  />
-                  {signupErrors.email && (
-                    <span className="fieldError" role="alert">
-                      {signupErrors.email}
-                    </span>
-                  )}
-                </label>
-
-                <label>
-                  Password <span className="reqStar">*</span>
-                  <input
-                    type="password"
-                    name="signup_pass"
-                    required
-                    minLength={6}
-                    readOnly
-                    onFocus={(e) => {
-                      e.currentTarget.readOnly = false;
-                    }}
-                    autoComplete="new-password"
-                    placeholder="Minimum 6 characters"
-                    className={signupErrors.password ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(signupErrors.password)}
-                    value={signupPassword}
-                    onChange={(e) => {
-                      setSignupPassword(e.target.value);
-                      if (signupErrors.password) {
-                        setSignupErrors((prev) => ({ ...prev, password: undefined }));
-                      }
-                    }}
-                  />
-                  {signupErrors.password && (
-                    <span className="fieldError" role="alert">
-                      {signupErrors.password}
-                    </span>
-                  )}
-                </label>
-
-                <label>
-                  I am a <span className="reqStar">*</span>
-                  <select
-                    value={signupRole}
-                    onChange={(e) => setSignupRole(e.target.value)}
                   >
-                    <option value="Homeowner">Homeowner</option>
-                    <option value="Real estate agent">Real estate agent</option>
-                    <option value="Brokerage / Team">Brokerage / Team</option>
-                  </select>
-                </label>
+                    Sign up
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === 'contact'}
+                    aria-pressed={tab === 'contact'}
+                    onClick={() => {
+                      setTab('contact');
+                      setSubmitted(null);
+                    }}
+                  >
+                    Contact
+                  </button>
+                </div>
+              )}
 
-                <button
-                  type="submit"
-                  className="primary adminSubmit"
-                  disabled={isSubmitting}
+              {submitted && (
+                <div className="adminNotice" role="status">
+                  {submitted}
+                </div>
+              )}
+
+              {errorMsg && (
+                <div
+                  className="adminNotice"
+                  role="alert"
+                  style={{
+                    background: '#fef2f2',
+                    borderColor: '#fecaca',
+                    color: '#b91c1c',
+                  }}
                 >
-                  {isSubmitting ? 'Signing up...' : 'Sign up →'}
-                </button>
-              </form>
-            ) : (
-              <form
-                key="contact"
-                className="adminForm"
-                autoComplete="off"
-                noValidate
-                onSubmit={handleContactSubmit}
-              >
-                <small>Get in touch</small>
-                <h1>Contact us</h1>
-                <p>Have a question about pricing, teams, or a property? Send us a message.</p>
+                  {errorMsg}
+                </div>
+              )}
 
-                <label>
-                  Full name <span className="reqStar">*</span>
-                  <input
-                    type="text"
-                    name="contact_name"
-                    required
-                    maxLength={MAX_NAME_LENGTH}
-                    autoComplete="off"
-                    placeholder="Enter your name"
-                    className={contactErrors.fullName ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(contactErrors.fullName)}
-                    value={contactName}
-                    onChange={(e) => {
-                      setContactName(e.target.value);
-                      if (contactErrors.fullName) {
-                        setContactErrors((prev) => ({ ...prev, fullName: undefined }));
-                      }
-                    }}
-                  />
-                  {contactErrors.fullName && (
-                    <span className="fieldError" role="alert">
-                      {contactErrors.fullName}
-                    </span>
-                  )}
-                </label>
-
-                <label>
-                  Email address <span className="reqStar">*</span>
-                  <input
-                    type="email"
-                    name="contact_email"
-                    required
-                    readOnly
-                    onFocus={(e) => {
-                      e.currentTarget.readOnly = false;
-                    }}
-                    autoComplete="off"
-                    placeholder="you@example.com"
-                    className={contactErrors.email ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(contactErrors.email)}
-                    value={contactEmail}
-                    onChange={(e) => {
-                      setContactEmail(e.target.value);
-                      if (contactErrors.email) {
-                        setContactErrors((prev) => ({ ...prev, email: undefined }));
-                      }
-                    }}
-                  />
-                  {contactErrors.email && (
-                    <span className="fieldError" role="alert">
-                      {contactErrors.email}
-                    </span>
-                  )}
-                </label>
-
-                <label>
-                  Phone (optional)
-                  <input
-                    type="tel"
-                    name="contact_phone"
-                    readOnly
-                    onFocus={(e) => {
-                      e.currentTarget.readOnly = false;
-                    }}
-                    autoComplete="off"
-                    placeholder="+91 98765 43210"
-                    className={contactErrors.phone ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(contactErrors.phone)}
-                    value={contactPhone}
-                    onChange={(e) => {
-                      setContactPhone(e.target.value);
-                      if (contactErrors.phone) {
-                        setContactErrors((prev) => ({ ...prev, phone: undefined }));
-                      }
-                    }}
-                  />
-                  {contactErrors.phone && (
-                    <span className="fieldError" role="alert">
-                      {contactErrors.phone}
-                    </span>
-                  )}
-                </label>
-
-                <label>
-                  Message <span className="reqStar">*</span>
-                  <textarea
-                    rows={4}
-                    required
-                    maxLength={MAX_MESSAGE_LENGTH}
-                    placeholder="Tell us what you need help with..."
-                    className={contactErrors.message ? 'fieldInvalid' : undefined}
-                    aria-invalid={Boolean(contactErrors.message)}
-                    value={contactMessage}
-                    onChange={(e) => {
-                      setContactMessage(e.target.value);
-                      if (contactErrors.message) {
-                        setContactErrors((prev) => ({ ...prev, message: undefined }));
-                      }
-                    }}
-                  />
-                  <span className="charCount">
-                    {contactMessage.length} / {MAX_MESSAGE_LENGTH}
-                  </span>
-                  {contactErrors.message && (
-                    <span className="fieldError" role="alert">
-                      {contactErrors.message}
-                    </span>
-                  )}
-                </label>
-
-                <button
-                  type="submit"
-                  className="primary adminSubmit"
-                  disabled={isSubmitting}
+              {tab === 'signup' ? (
+                <form
+                  key="signup"
+                  className="adminForm"
+                  autoComplete="off"
+                  noValidate
+                  onSubmit={handleSignupSubmit}
                 >
-                  {isSubmitting ? 'Sending...' : 'Send message →'}
-                </button>
-              </form>
-            )}
+                  <small>BuildProPilot</small>
+                  <h1>Create your account</h1>
+                  <p>Sign up to access property feasibility tools and project planning.</p>
+
+                  <label>
+                    Full name <span className="reqStar">*</span>
+                    <input
+                      type="text"
+                      name="signup_name"
+                      required
+                      autoComplete="off"
+                      placeholder="Enter your name"
+                      className={signupErrors.fullName ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(signupErrors.fullName)}
+                      value={signupName}
+                      onChange={(e) => {
+                        setSignupName(e.target.value);
+                        if (signupErrors.fullName) {
+                          setSignupErrors((prev) => ({ ...prev, fullName: undefined }));
+                        }
+                      }}
+                    />
+                    {signupErrors.fullName && (
+                      <span className="fieldError" role="alert">
+                        {signupErrors.fullName}
+                      </span>
+                    )}
+                  </label>
+
+                  <label>
+                    Email address <span className="reqStar">*</span>
+                    <input
+                      type="email"
+                      name="signup_email"
+                      required
+                      readOnly
+                      onFocus={(e) => {
+                        e.currentTarget.readOnly = false;
+                      }}
+                      autoComplete="off"
+                      placeholder="you@example.com"
+                      className={signupErrors.email ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(signupErrors.email)}
+                      value={signupEmail}
+                      onChange={(e) => {
+                        setSignupEmail(e.target.value);
+                        if (signupErrors.email) {
+                          setSignupErrors((prev) => ({ ...prev, email: undefined }));
+                        }
+                      }}
+                    />
+                    {signupErrors.email && (
+                      <span className="fieldError" role="alert">
+                        {signupErrors.email}
+                      </span>
+                    )}
+                  </label>
+
+                  <label>
+                    Password <span className="reqStar">*</span>
+                    <input
+                      type="password"
+                      name="signup_pass"
+                      required
+                      minLength={6}
+                      readOnly
+                      onFocus={(e) => {
+                        e.currentTarget.readOnly = false;
+                      }}
+                      autoComplete="new-password"
+                      placeholder="Minimum 6 characters"
+                      className={signupErrors.password ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(signupErrors.password)}
+                      value={signupPassword}
+                      onChange={(e) => {
+                        setSignupPassword(e.target.value);
+                        if (signupErrors.password) {
+                          setSignupErrors((prev) => ({ ...prev, password: undefined }));
+                        }
+                      }}
+                    />
+                    {signupErrors.password && (
+                      <span className="fieldError" role="alert">
+                        {signupErrors.password}
+                      </span>
+                    )}
+                  </label>
+
+                  <label>
+                    I am a <span className="reqStar">*</span>
+                    <select
+                      value={signupRole}
+                      onChange={(e) => setSignupRole(e.target.value)}
+                    >
+                      <option value="Homeowner">Homeowner</option>
+                      <option value="Real estate agent">Real estate agent</option>
+                      <option value="Brokerage / Team">Brokerage / Team</option>
+                    </select>
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="primary adminSubmit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Signing up...' : 'Sign up →'}
+                  </button>
+                </form>
+              ) : (
+                <form
+                  key="contact"
+                  className="adminForm"
+                  autoComplete="off"
+                  noValidate
+                  onSubmit={handleContactSubmit}
+                >
+                  <small>Get in touch</small>
+                  <h1>Contact us</h1>
+                  <p>Have a question about pricing, teams, or a property? Send us a message.</p>
+
+                  <label>
+                    Full name <span className="reqStar">*</span>
+                    <input
+                      type="text"
+                      name="contact_name"
+                      required
+                      maxLength={MAX_NAME_LENGTH}
+                      autoComplete="off"
+                      placeholder="Enter your name"
+                      className={contactErrors.fullName ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(contactErrors.fullName)}
+                      value={contactName}
+                      onChange={(e) => {
+                        setContactName(e.target.value);
+                        if (contactErrors.fullName) {
+                          setContactErrors((prev) => ({ ...prev, fullName: undefined }));
+                        }
+                      }}
+                    />
+                    {contactErrors.fullName && (
+                      <span className="fieldError" role="alert">
+                        {contactErrors.fullName}
+                      </span>
+                    )}
+                  </label>
+
+                  <label>
+                    Email address <span className="reqStar">*</span>
+                    <input
+                      type="email"
+                      name="contact_email"
+                      required
+                      readOnly
+                      onFocus={(e) => {
+                        e.currentTarget.readOnly = false;
+                      }}
+                      autoComplete="off"
+                      placeholder="you@example.com"
+                      className={contactErrors.email ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(contactErrors.email)}
+                      value={contactEmail}
+                      onChange={(e) => {
+                        setContactEmail(e.target.value);
+                        if (contactErrors.email) {
+                          setContactErrors((prev) => ({ ...prev, email: undefined }));
+                        }
+                      }}
+                    />
+                    {contactErrors.email && (
+                      <span className="fieldError" role="alert">
+                        {contactErrors.email}
+                      </span>
+                    )}
+                  </label>
+
+                  <label>
+                    Phone (optional)
+                    <input
+                      type="tel"
+                      name="contact_phone"
+                      readOnly
+                      onFocus={(e) => {
+                        e.currentTarget.readOnly = false;
+                      }}
+                      autoComplete="off"
+                      placeholder="+91 98765 43210"
+                      className={contactErrors.phone ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(contactErrors.phone)}
+                      value={contactPhone}
+                      onChange={(e) => {
+                        setContactPhone(e.target.value);
+                        if (contactErrors.phone) {
+                          setContactErrors((prev) => ({ ...prev, phone: undefined }));
+                        }
+                      }}
+                    />
+                    {contactErrors.phone && (
+                      <span className="fieldError" role="alert">
+                        {contactErrors.phone}
+                      </span>
+                    )}
+                  </label>
+
+                  <label>
+                    Message <span className="reqStar">*</span>
+                    <textarea
+                      rows={4}
+                      required
+                      maxLength={MAX_MESSAGE_LENGTH}
+                      placeholder="Tell us what you need help with..."
+                      className={contactErrors.message ? 'fieldInvalid' : undefined}
+                      aria-invalid={Boolean(contactErrors.message)}
+                      value={contactMessage}
+                      onChange={(e) => {
+                        setContactMessage(e.target.value);
+                        if (contactErrors.message) {
+                          setContactErrors((prev) => ({ ...prev, message: undefined }));
+                        }
+                      }}
+                    />
+                    <span className="charCount">
+                      {contactMessage.length} / {MAX_MESSAGE_LENGTH}
+                    </span>
+                    {contactErrors.message && (
+                      <span className="fieldError" role="alert">
+                        {contactErrors.message}
+                      </span>
+                    )}
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="primary adminSubmit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Sending...' : 'Send message →'}
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </main>
       )}

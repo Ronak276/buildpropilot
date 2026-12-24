@@ -4847,10 +4847,24 @@ body:has(#fullBrief[open]) {
 }
 
 .adminAuthMain {
-    width: 100%;
-    max-width: 520px;
+    width: 88%;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 48px 20px 80px
+    padding: 56px 0 80px
+}
+
+.authSplitGrid {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 5vw;
+    align-items: start
+}
+
+@media (width<=900px) {
+    .authSplitGrid {
+        grid-template-columns: 1fr;
+        gap: 32px
+    }
 }
 
 .adminCard {
