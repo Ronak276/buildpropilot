@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AdminPage } from './components/AdminPage';
+import { AgentPageShell } from './components/AgentPageShell';
+import { AddressZoningPage } from './components/agents/AddressZoningPage';
+import { BuildOptionsPage } from './components/agents/BuildOptionsPage';
+import { CostReturnPage } from './components/agents/CostReturnPage';
+import { PropertyFeasibilityPage } from './components/agents/PropertyFeasibilityPage';
+import { PropertyShortlistPage } from './components/agents/PropertyShortlistPage';
 import { CompareBudgetDocsSection } from './components/CompareBudgetDocsSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { ContactSection } from './components/ContactSection';
@@ -10,6 +16,7 @@ import { PlatformSection } from './components/PlatformSection';
 import { PricingSection } from './components/PricingSection';
 import { ViewerDialog } from './components/ViewerDialog';
 import { WorkflowSection } from './components/WorkflowSection';
+import { getAgentCategoryBySlug } from './data/agentPages';
 
 const DEFAULT_TITLE = 'BuildProPilot — AI for homeowners and real estate agents';
 
@@ -32,14 +39,23 @@ function getReportFromHistory() {
   return { address: null, option: 0 };
 }
 
+function getRouteFromPath(path) {
+  if (path === '/admin') return { type: 'admin' };
+  if (path === '/contact') return { type: 'contact' };
+  if (path === '/signup') return { type: 'signup' };
+  if (path.startsWith('/agents/')) {
+    const slug = path.slice('/agents/'.length).replace(/\/+$/, '');
+    const cat = getAgentCategoryBySlug(slug);
+    if (cat) return { type: 'agent', slug: cat.slug };
+  }
+  return { type: 'home' };
+}
+
 export function App() {
-  const [route, setRoute] = useState(() => {
-    const path = window.location.pathname;
-    if (path === '/admin') return 'admin';
-    if (path === '/contact') return 'contact';
-    if (path === '/signup') return 'signup';
-    return 'home';
-  });
+  const [routeState, setRouteState] = useState(() =>
+    getRouteFromPath(window.location.pathname)
+  );
+  const route = routeState.type;
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -57,26 +73,31 @@ export function App() {
 
   // IntersectionObserver for section reveal animations
   useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) {
-          if (!reducedMotion) {
-            target.animate(
-              [{ opacity: 0, translate: '0 32px' }, {}],
-              { duration: 750, easing: 'ease-out' }
-            );
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) {
+            if (!reducedMotion) {
+              target.animate(
+                [{ opacity: 0, translate: '0 28px' }, {}],
+                { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' }
+              );
+            }
+            io.unobserve(target);
           }
-          io.unobserve(target);
-        }
-      });
-    });
+        });
+      },
+      { threshold: 0.08 }
+    );
 
     document
-      .querySelectorAll('h2,.film,.steps,details')
+      .querySelectorAll(
+        'h2,.film,.steps,details,.agentHeroCopy,.agentSectionHead,.agentCheckCard,.agentWorkflowCard,.zoningMapCard,.zoningDataCard,.agentCtaBanner,.buildHeroCentered,.buildSpotlight,.buildOptionCard,.buildSplitLeft,.buildSplitRight,.feasibilityHeroCard,.feasibilityPillarCard,.costWaterfallHero,.shortlistCard,.shortlistDrawer'
+      )
       .forEach((el) => io.observe(el));
 
     return () => io.disconnect();
-  }, [reducedMotion]);
+  }, [reducedMotion, routeState]);
 
   // Sync feasibility report with browser history (popstate) and document title
   useEffect(() => {
@@ -87,16 +108,7 @@ export function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      const path = window.location.pathname;
-      setRoute(
-        path === '/admin'
-          ? 'admin'
-          : path === '/contact'
-            ? 'contact'
-            : path === '/signup'
-              ? 'signup'
-              : 'home'
-      );
+      setRouteState(getRouteFromPath(window.location.pathname));
       setReportState(getReportFromHistory());
     };
     window.addEventListener('popstate', onPopState);
@@ -184,13 +196,28 @@ export function App() {
 
   const openContactPage = useCallback(() => {
     window.history.pushState(null, '', '/contact');
-    setRoute('contact');
+    setRouteState({ type: 'contact' });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   const openSignupPage = useCallback(() => {
     window.history.pushState(null, '', '/signup');
-    setRoute('signup');
+    setRouteState({ type: 'signup' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  const openAgentPage = useCallback((slug) => {
+    const cat = getAgentCategoryBySlug(slug);
+    if (!cat) return;
+    window.history.pushState(null, '', `/agents/${cat.slug}`);
+    setRouteState({ type: 'agent', slug: cat.slug });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  const goHome = useCallback(() => {
+    window.history.pushState(null, '', '/');
+    setRouteState({ type: 'home' });
+    document.title = DEFAULT_TITLE;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -199,51 +226,113 @@ export function App() {
       <AdminPage
         contactOnly={route === 'contact'}
         signupOnly={route === 'signup'}
-        onBack={() => {
-          window.history.pushState(null, '', '/');
-          setRoute('home');
-          document.title = DEFAULT_TITLE;
-        }}
+        onBack={goHome}
       />
     );
   }
 
+  const renderAgentContent = () => {
+    const sharedProps = {
+      onOpenSignup: openSignupPage,
+      onOpenDemo: () => setModalState({ type: 'demo' }),
+      onSubmitAddress: (address) => setModalState({ type: 'signup', address }),
+    };
+
+    switch (routeState.slug) {
+      case 'address-and-zoning':
+        return <AddressZoningPage {...sharedProps} />;
+      case 'build-options':
+        return <BuildOptionsPage {...sharedProps} />;
+      case 'property-feasibility':
+        return <PropertyFeasibilityPage {...sharedProps} />;
+      case 'cost-and-return-analysis':
+        return <CostReturnPage {...sharedProps} />;
+      case 'property-shortlist':
+        return <PropertyShortlistPage {...sharedProps} />;
+      default: {
+        const cat = getAgentCategoryBySlug(routeState.slug);
+        return (
+          <section className="agentHero">
+            <div className="agentHeroCopy">
+              <small>Real estate agents &nbsp;·&nbsp; {cat?.num} / 09</small>
+              <h1>{cat?.title}</h1>
+              <p>{cat?.tagline} Full page coming next.</p>
+              <div className="agentHeroMeta">
+                <button type="button" className="primary" onClick={openSignupPage}>
+                  Sign up free →
+                </button>
+                <button
+                  type="button"
+                  className="agentLinkBtn"
+                  onClick={() => openAgentPage('address-and-zoning')}
+                >
+                  View 01 · Address &amp; zoning
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      }
+    }
+  };
+
   return (
     <>
-      <HeaderHero
-        reducedMotion={reducedMotion}
-        onToggleMotion={() => setReducedMotion((m) => !m)}
-        onOpenDemo={() => setModalState({ type: 'demo' })}
-        onOpenContact={openContactPage}
-        onOpenSignup={openSignupPage}
-        onOpenTour={() => setModalState({ type: 'tour' })}
-        onOpenFeature={handleJumpToFeature}
-        onSubmitAddress={(address) =>
-          setModalState({ type: 'signup', address })
-        }
-        parcelInputRef={parcelInputRef}
-      />
+      {route === 'agent' ? (
+        <AgentPageShell
+          activeSlug={routeState.slug}
+          onBack={goHome}
+          onOpenContact={openContactPage}
+          onOpenSignup={openSignupPage}
+          onOpenDemo={() => setModalState({ type: 'demo' })}
+          onJumpToFeature={(idx, scroll) => {
+            goHome();
+            setTimeout(() => handleJumpToFeature(idx, scroll), 60);
+          }}
+          onSubmitAddress={(address) =>
+            setModalState({ type: 'signup', address })
+          }
+        >
+          {renderAgentContent()}
+        </AgentPageShell>
+      ) : (
+        <>
+          <HeaderHero
+            reducedMotion={reducedMotion}
+            onToggleMotion={() => setReducedMotion((m) => !m)}
+            onOpenDemo={() => setModalState({ type: 'demo' })}
+            onOpenContact={openContactPage}
+            onOpenSignup={openSignupPage}
+            onOpenTour={() => setModalState({ type: 'tour' })}
+            onOpenFeature={handleJumpToFeature}
+            onSubmitAddress={(address) =>
+              setModalState({ type: 'signup', address })
+            }
+            parcelInputRef={parcelInputRef}
+          />
 
-      <main>
-        <PlatformSection
-          activeFeature={activeFeature}
-          reducedMotion={reducedMotion}
-          onSelectFeature={setActiveFeature}
-          registerScrollToFeature={registerScrollToFeature}
-        />
-        <WorkflowSection reducedMotion={reducedMotion} />
-        <ComparisonSection />
-        <CompareBudgetDocsSection />
-        <PricingSection onOpenDemo={() => setModalState({ type: 'demo' })} />
-        <FaqSection />
-        <ContactSection />
-      </main>
+          <main>
+            <PlatformSection
+              activeFeature={activeFeature}
+              reducedMotion={reducedMotion}
+              onSelectFeature={setActiveFeature}
+              registerScrollToFeature={registerScrollToFeature}
+            />
+            <WorkflowSection reducedMotion={reducedMotion} />
+            <ComparisonSection />
+            <CompareBudgetDocsSection />
+            <PricingSection onOpenDemo={() => setModalState({ type: 'demo' })} />
+            <FaqSection />
+            <ContactSection />
+          </main>
 
-      <Footer
-        onOpenDemo={() => setModalState({ type: 'demo' })}
-        onOpenContact={openContactPage}
-        onJumpToFeature={handleJumpToFeature}
-      />
+          <Footer
+            onOpenDemo={() => setModalState({ type: 'demo' })}
+            onOpenContact={openContactPage}
+            onJumpToFeature={handleJumpToFeature}
+          />
+        </>
+      )}
 
       <ViewerDialog
         modalState={modalState}
@@ -259,7 +348,12 @@ export function App() {
         onFinishProcessing={handleFinishProcessing}
         onExplorePlatform={() => {
           setModalState(null);
-          document.querySelector('#platform')?.scrollIntoView();
+          if (route !== 'home') {
+            goHome();
+            setTimeout(() => document.querySelector('#platform')?.scrollIntoView(), 50);
+          } else {
+            document.querySelector('#platform')?.scrollIntoView();
+          }
         }}
       />
 

@@ -5202,3 +5202,294 @@ body:has(#fullBrief[open]) {
 .reportShareCTA strong{display:block;margin-top:4px;font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 .reportShareCTA .primary{height:46px}
 @media print{.reportShareCTA{display:none!important}}
+
+
+/* Dedicated Real Estate Agent pages (/agents/:slug) */
+.agentPage{min-height:100svh;background:linear-gradient(180deg,#f6f8ff 0,#fff 320px);color:var(--ink)}
+.agentNav{height:96px;margin:auto var(--pad);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
+
+.agentMain{width:88%;max-width:1450px;margin:auto;padding-bottom:84px}
+.agentMain section{padding:56px 0;border-bottom:1px solid #e1e6f4}
+.agentMain section:last-of-type{border-bottom:none}
+
+.agentHero{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center;padding-top:52px!important}
+.agentHeroCopy small{display:inline-flex;align-items:center;gap:8px;background:#eef0ff;border:1px solid #dce1ff;padding:7px 13px;width:max-content}
+.agentHeroCopy h1{font-size:clamp(42px,4.8vw,78px);margin:20px 0 18px}
+.agentHeroCopy p{margin:0;max-width:34em;font-size:clamp(16px,1.25vw,20px)}
+.agentHeroLookup{margin-top:28px;max-width:560px}
+.agentHeroMeta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:20px}
+.agentHeroCopy .agentHeroNote{margin:10px 0 0;color:#66738c;font-size:12px;line-height:1.5;max-width:560px}
+.agentLinkBtn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--blue);padding:0;background:none;border:none}
+.agentLinkBtn:hover{text-decoration:underline;transform:none}
+
+.agentHeroVisual{position:relative}
+.agentHeroCard{position:relative;border:1px solid #dfe4f2;background:#fff;padding:12px;box-shadow:0 24px 60px #0c193714}
+.agentHeroCard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eef2ff}
+.agentHeroBadge{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fffffff0;backdrop-filter:blur(12px);border:1px solid #fff;box-shadow:0 12px 30px #0c193724}
+.agentHeroBadge strong{display:block;font-size:14px;color:var(--ink)}
+.agentHeroBadge span{display:block;font-size:12px;color:#516083;margin-top:2px}
+
+.agentSectionHead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}
+.agentSectionHead h2{font-size:clamp(30px,3.2vw,52px);margin:12px 0 0}
+.agentSectionHead p{margin:0;max-width:34em;font-size:16px}
+.agentSectionHead .agentSampleNote{margin:12px 0 0;max-width:44em;color:#586880;font-size:13px;line-height:1.55}
+
+.agentPresetTabs{display:inline-flex;flex-wrap:wrap;gap:6px;background:#f7f8ff;border:1px solid #dfe4f2;padding:4px}
+.agentPresetTabs button{padding:10px 16px;font-size:13px;font-weight:580;color:#516083;transform:none}
+.agentPresetTabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px #14265314}
+
+.zoningWorkbench{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;align-items:stretch}
+.zoningMapCard,.zoningDataCard{background:#fff;border:1px solid #dfe4f2;padding:26px;box-shadow:0 14px 36px #1a2c6308;display:flex;flex-direction:column}
+.zoningCardTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.zoningCardTop strong{display:block;font-size:18px;letter-spacing:-.03em}
+.zoningCardTop span:not(.zoningStatusBadge){display:block;font-size:13px;color:#586880;margin-top:2px}
+.zoningStatusBadge{display:inline-flex;align-items:center;padding:5px 10px;font-size:11px;font-weight:650;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.zoningStatusBadge.warn{background:#fef3c7;color:#92400e}
+.zoningStatusBadge.clear{background:#def6eb;color:#166651}
+
+.zoningSvgWrap{flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#f8faff;border:1px solid #e6eaf4;padding:18px}
+.zoningSvgWrap svg{width:100%;max-height:290px;display:block}
+.zoningLegend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid #e6eaf4;font-size:12px;color:#516083}
+.zoningLegend span{display:inline-flex;align-items:center;gap:6px}
+.zoningLegend i{display:inline-block;width:12px;height:12px}
+.lgExisting{background:#c6d3ee;border:1px solid #7a93c2}
+.lgProposed{background:#424afa}
+.lgSetback{border:1.5px dashed #424afa;background:transparent}
+.lgEasement{background:#fef3c7;border:1px solid #d97706}
+
+.zoningMetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.zoningMetrics>div{background:#f8faff;border:1px solid #e6eaf4;padding:12px 14px}
+.zoningMetrics small{display:block;font-size:11px;color:#586880;margin-bottom:4px}
+.zoningMetrics strong{display:block;font-size:15px;color:var(--ink);letter-spacing:-.02em}
+
+.zoningTable{display:flex;flex-direction:column;gap:0;border-top:1px solid #edf0f7;margin-bottom:20px;flex:1}
+.zoningTable>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid #edf0f7;font-size:14px}
+.zoningTable span{color:#516083}
+.zoningTable strong{color:var(--ink);text-align:right;font-weight:580}
+.zoningTable .flagGood{color:#166651}
+.zoningTable .flagWarn{color:#92400e}
+
+.agentChecksGrid,.agentWorkflowGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.agentCheckCard{position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(155deg,#fff 56%,#f7f8ff);border:1px solid #dfe4f2;padding:28px 26px 22px;box-shadow:0 12px 32px #0c193708;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.agentCheckCard:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#424afa,#8771ff);opacity:.8}
+.agentCheckCard:hover{transform:translateY(-4px);border-color:#c8d0f4;box-shadow:0 18px 38px #0c193714}
+.agentCheckCardHead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.agentCheckStep{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#eef0ff;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:-.04em}
+.agentCheckCard .planTag{margin:0}
+.agentCheckCard h3{margin:0 0 20px;font-size:22px;letter-spacing:-.04em}
+.agentCheckCard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;flex:1}
+.agentCheckCard li{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.45}
+.agentCheckBullet{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid #dfe4ff;border-radius:6px;color:var(--blue);background:#f5f7ff;font-size:11px;font-weight:700;letter-spacing:-.02em;margin-top:0}
+.agentCheckCard li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px;line-height:1.35}
+.agentCheckCard li span{display:block;color:#516083;font-size:13.5px;line-height:1.5}
+.agentCheckFoot{margin:22px 0 0;padding-top:14px;border-top:1px solid #e8ebf5;color:#7a8498;font-size:12px}
+.agentChecksNote{display:flex;align-items:flex-start;gap:12px;max-width:900px;margin:22px auto 0;padding:15px 18px;background:#f7f8ff;border:1px solid #e2e6f4;border-radius:4px;color:#516083}
+.agentChecksNote svg{width:18px;height:18px;flex:none;color:#6a70de;margin-top:2px}
+.agentChecksNote p{margin:0;font-size:13px;line-height:1.55}
+.agentChecksNote strong{color:var(--ink)}
+
+.agentWorkflowCard{background:#f8faff;border:1px solid #e6eaf4;padding:28px 26px}
+.agentWorkflowCard h3{margin:12px 0 10px;font-size:22px;letter-spacing:-.04em}
+.agentWorkflowCard p{margin:0;font-size:15px}
+
+.agentCtaBanner{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;background:var(--ink);color:#fff;padding:48px!important;margin-top:24px;border-bottom:none!important}
+.agentCtaCopy small{color:#6efaff}
+.agentCtaCopy h2{color:#fff;font-size:clamp(30px,3vw,46px);margin:14px 0}
+.agentCtaCopy p{color:#b9c4e0;margin:0;font-size:16px}
+.agentCtaForm{display:flex;align-items:center;background:#fff;padding:5px;gap:8px}
+.agentCtaForm svg.lucide{margin-left:12px;color:#586880;flex:none}
+.agentCtaForm input{flex:1;min-width:0;border:none;outline:none;font:500 15px Inter Variable,sans-serif;color:var(--ink);padding:10px 6px}
+.agentCtaForm .primary{height:46px;padding:0 20px;white-space:nowrap}
+.agentCtaLinks{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px}
+.agentCtaBanner .agentLinkBtn{color:#6efaff}
+
+@media (width<=1020px){
+    .agentHero,.zoningWorkbench,.agentChecksGrid,.agentWorkflowGrid,.agentCtaBanner{grid-template-columns:1fr}
+    .zoningMetrics{grid-template-columns:repeat(2,1fr)}
+}
+@media (width<=650px){
+    .agentCheckCard:hover{transform:none}
+    .agentCtaBanner{padding:28px 20px!important}
+    .agentCtaForm{flex-direction:column;align-items:stretch}
+    .agentCtaForm svg.lucide{display:none}
+}
+
+
+/* Build Options & Property Feasibility distinct layouts */
+.zoningStatusBadge.info{background:#eef0ff;color:var(--blue)}
+.zoningStatusBadge.danger{background:#fee2e2;color:#991b1b}
+
+.buildHeroCentered{text-align:center;max-width:980px;margin:auto;padding-top:52px!important}
+.buildHeroCentered small{justify-content:center;display:inline-flex;background:#eef0ff;border:1px solid #dce1ff;padding:7px 14px}
+.buildHeroCentered h1{font-size:clamp(42px,5vw,78px);margin:20px auto 16px;max-width:14ch}
+.buildHeroCentered p{margin:0 auto;max-width:38em;font-size:clamp(16px,1.25vw,20px)}
+.buildHeroLookup{margin:28px auto 0;max-width:560px}
+.buildHeroLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:18px}
+
+.buildOptionCards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;text-align:left}
+.buildOptionCard{display:flex;flex-direction:column;align-items:stretch;padding:24px;border:1px solid #dfe4f2;background:#fff;transition:border-color .22s,box-shadow .22s,transform .22s;transform:none}
+.buildOptionCard:hover{border-color:#b8c2f4;transform:translateY(-3px);box-shadow:0 14px 32px #0c19370d}
+.buildOptionCard.active{border-color:var(--blue);box-shadow:0 18px 40px #424afa1a;background:linear-gradient(180deg,#f8f9ff,#fff)}
+.buildOptionTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.buildOptionTop .planTag{margin:0}
+.buildOptionTop strong{font-size:15px;color:var(--blue);font-weight:700}
+.buildOptionCard h3{margin:0 0 8px;font-size:22px;letter-spacing:-.04em;color:var(--ink)}
+.buildOptionCost{font-size:18px;font-weight:650;color:var(--ink);letter-spacing:-.03em;margin-bottom:12px}
+.buildOptionMeta{display:flex;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #edf0f7;font-size:12px;color:#586880}
+
+.buildSpotlight{background:var(--ink);color:#fff;padding:48px!important;margin:16px 0;border-bottom:none!important}
+.buildSpotlightGrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.buildBlueprintCard{background:#09132b;border:1px solid #263968;padding:22px}
+.buildBlueprintHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.buildBlueprintHead strong{display:block;font-size:18px;color:#fff}
+.buildBlueprintHead span{display:block;font-size:12px;color:#8fa2d1;margin-top:2px}
+.buildBlueprintTag{background:#1b2d59;color:#6efaff;padding:4px 10px;font-size:11px;font-weight:650;white-space:nowrap}
+.buildSvgStage svg{width:100%;max-height:280px;display:block}
+.buildSpotlightDetails small{color:#6efaff}
+.buildSpotlightDetails h2{color:#fff;font-size:clamp(28px,2.8vw,44px);margin:10px 0 22px}
+.buildAreaTrackWrap{margin-bottom:22px}
+.buildAreaLabelsDark{display:flex;justify-content:space-between;font-size:13px;color:#b9c4e0;margin-bottom:8px}
+.buildAreaLabelsDark strong{color:#fff}
+.areaTrackDark{height:10px;background:#1c2c54;overflow:hidden}
+.areaTrackDark div{height:100%;background:linear-gradient(90deg,#424afa,#6efaff);transition:width .3s ease}
+.buildSpecList{border-top:1px solid #243663;margin-bottom:20px}
+.buildSpecList>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #243663;font-size:14px}
+.buildSpecList span{color:#9aa8cc}
+.buildSpecList strong{color:#fff;text-align:right;font-weight:580}
+.buildDarkNote{display:flex;align-items:flex-start;gap:12px;padding:16px;background:#13234b;border:1px solid #2a3e73}
+.buildDarkNote svg{width:18px;height:18px;color:#6efaff;flex:none;margin-top:2px}
+.buildDarkNote b{display:block;font-size:13px;color:#6efaff;margin-bottom:4px}
+.buildDarkNote p{margin:0;font-size:13.5px;line-height:1.5;color:#dbe3f7}
+
+.buildMatrixTable td:first-child{width:22%}
+.buildMatrixTable th:not(:first-child),.buildMatrixTable td:not(:first-child){text-align:left;width:26%}
+
+.buildSplitSection{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.buildSplitLeft h2{font-size:clamp(28px,2.8vw,44px);margin:12px 0 24px}
+.buildScenarioList{display:flex;flex-direction:column;gap:18px}
+.buildScenarioItem{background:#f8faff;border:1px solid #e6eaf4;border-left:3px solid var(--blue);padding:20px 22px}
+.buildScenarioItem h3{margin:8px 0 6px;font-size:19px;letter-spacing:-.03em}
+.buildScenarioItem p{margin:0;font-size:14.5px;line-height:1.5}
+.buildSplitRight{background:#fff;border:1px solid #dfe4f2;padding:30px}
+.buildSplitRight h3{margin:10px 0 22px;font-size:24px;letter-spacing:-.04em}
+.buildCheckGroups{display:flex;flex-direction:column;gap:22px}
+.buildCheckGroup ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.buildCheckGroup li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.45}
+.buildCheckGroup svg.lucide{width:15px;height:15px;color:var(--blue);flex:none;margin-top:3px}
+.buildCheckGroup li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.buildCheckGroup li span{display:block;color:#516083}
+
+/* Property Feasibility distinct layout */
+.feasibilityHeroCard{background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 20px 50px #0c193712}
+.feasibilityHeroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.feasibilityHeroTop small{display:block;margin-bottom:4px}
+.feasibilityHeroTop strong{font-size:20px;letter-spacing:-.03em}
+.feasibilityHeroBig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 0;border-block:1px solid #edf0f7;margin-bottom:20px}
+.feasibilityHeroBig span{display:block;font-size:12px;color:#586880;margin-bottom:4px}
+.feasibilityHeroBig strong{display:block;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.04em}
+.feasibilityLegend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#516083}
+.feasibilityLegend span{display:inline-flex;align-items:center;gap:6px}
+.feasibilityLegend i{display:inline-block;width:10px;height:10px}
+.flOffer{background:var(--ink)}
+.flRemodel{background:var(--blue)}
+.flCont{background:#26ba87}
+
+.feasibilityWorkbench{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:stretch}
+.feasibilitySliders{display:flex;flex-direction:column;gap:20px;margin-top:6px;flex:1;justify-content:center}
+.feasibilitySliders label{display:block;font-size:14px;font-weight:560;color:var(--ink)}
+.feasibilitySliders label>div{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.feasibilitySliders output{font-weight:680;color:var(--blue);font-size:15px}
+.feasibilitySliders input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+.agentResetBtn{height:34px;padding:0 12px;border:1px solid #dfe4f2;background:#fff;color:#516083;font-size:13px;font-weight:580}
+.agentResetBtn:hover{border-color:var(--blue);color:var(--blue)}
+
+.feasibilityBar{display:flex;height:10px;background:#edf0f7;margin-bottom:18px;overflow:hidden;gap:2px}
+.feasibilityBar i{display:block;height:100%;transition:width .25s ease}
+.feasibilityBar i:nth-child(1){background:var(--ink)}
+.feasibilityBar i:nth-child(2){background:var(--blue)}
+.feasibilityBar i:nth-child(3){background:#26ba87}
+
+.feasibilityPillarsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feasibilityPillarCard{background:#fff;border:1px solid #dfe4f2;border-top:3px solid var(--blue);padding:26px}
+.feasibilityPillarTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.feasibilityPillarTop .planTag{margin:0}
+.feasibilityPillarTop small{font-size:13px;font-weight:700;color:#8996b5}
+.feasibilityPillarCard h3{margin:0 0 16px;font-size:21px;letter-spacing:-.04em}
+.feasibilityPillarCard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.feasibilityPillarCard li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.45}
+.feasibilityPillarCard svg.lucide{width:16px;height:16px;color:var(--blue);flex:none;margin-top:2px}
+.feasibilityPillarCard li strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.feasibilityPillarCard li span{display:block;color:#516083}
+
+@media (width<=1020px){
+    .buildOptionCards,.buildSpotlightGrid,.buildSplitSection,.feasibilityWorkbench,.feasibilityPillarsGrid{grid-template-columns:1fr}
+    .buildCheckGroup ul{grid-template-columns:1fr}
+}
+@media (width<=650px){
+    .buildSpotlight{padding:26px 18px!important}
+    .feasibilityHeroBig{grid-template-columns:1fr}
+}
+
+
+/* Cost & Return Analysis (/agents/cost-and-return-analysis) */
+.costWaterfallHero{background:var(--ink);color:#fff;padding:30px;box-shadow:0 24px 60px #0c193724;border:1px solid #1e315e}
+.costWaterfallHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.costWaterfallHead small{display:block;color:#9aa8cc;margin-bottom:4px}
+.costWaterfallHead strong{font-size:22px;letter-spacing:-.04em}
+.costWaterfallRows{border-top:1px solid #243663;margin-bottom:18px}
+.costWaterfallRows>div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #243663;font-size:14px}
+.costWaterfallRows span{color:#b9c4e0}
+.costWaterfallRows strong{color:#fff}
+.costWaterfallTotal strong{color:#6efaff}
+.costWaterfallNet{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px;background:#13234b;border:1px solid #2a3e73}
+.costWaterfallNet span{font-size:13px;color:#b9c4e0}
+.costWaterfallNet strong{font-size:22px;color:#6efaff;letter-spacing:-.04em}
+
+.costWorkbench{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:stretch}
+.costBarsList{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:center}
+.costBarItem{display:flex;flex-direction:column;gap:8px}
+.costBarMeta{display:flex;justify-content:space-between;font-size:14px}
+.costBarMeta span{color:#516083}
+.costBarMeta strong{color:var(--ink);font-weight:650}
+.costBarTrack{height:12px;background:#eef2fa;overflow:hidden}
+.costBarTrack>div{height:100%;transition:width .3s ease}
+.wfInk{background:var(--ink)}
+.wfBlue{background:var(--blue)}
+.wfViolet{background:#7940ef}
+.wfMint{background:#26ba87}
+
+/* Property Shortlist (/agents/property-shortlist) */
+.shortlistBoard{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.shortlistCards{display:flex;flex-direction:column;gap:16px}
+.shortlistCard{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fff;border:1px solid #dfe4f2;padding:22px 24px;transition:border-color .2s,box-shadow .2s,transform .2s;transform:none}
+.shortlistCard:hover{border-color:#b8c2f4;transform:translateY(-2px);box-shadow:0 12px 28px #0c19370a}
+.shortlistCard.selected{border-color:var(--blue);background:linear-gradient(180deg,#f8f9ff,#fff);box-shadow:0 16px 36px #424afa14}
+.shortlistCardTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.shortlistCardTop strong{display:block;font-size:18px;color:var(--ink);letter-spacing:-.03em}
+.shortlistCardTop span:not(.zoningStatusBadge){display:block;font-size:13px;color:#586880;margin-top:2px}
+.shortlistCardNums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 0;border-block:1px solid #edf0f7;margin-bottom:14px}
+.shortlistCardNums small{display:block;font-size:11px;color:#586880;margin-bottom:3px}
+.shortlistCardNums b{font-size:15px;color:var(--ink);font-weight:650}
+.shortlistCardFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:#516083}
+.shortlistCardFoot strong{color:var(--blue);font-weight:620}
+
+.shortlistDrawer{background:#fff;border:1px solid #dfe4f2;padding:28px;box-shadow:0 16px 40px #1a2c630a;position:sticky;top:24px}
+.shortlistStatusRow{margin-bottom:20px}
+.shortlistStatusRow small,.shortlistQuestions small,.shortlistNextBox small{display:block;margin-bottom:8px}
+.shortlistStatusPills{display:flex;flex-wrap:wrap;gap:6px}
+.shortlistStatusPills button{padding:7px 12px;font-size:12px;font-weight:580;border:1px solid #dfe4f2;background:#f8faff;color:#516083;transform:none}
+.shortlistStatusPills button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.shortlistQuestions{margin-bottom:20px;padding-top:16px;border-top:1px solid #edf0f7}
+.shortlistQuestions ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.shortlistQuestions li{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#354466;line-height:1.45}
+.shortlistQuestions svg.lucide{width:16px;height:16px;color:var(--blue);flex:none;margin-top:2px}
+.shortlistNextBox{background:#f8faff;border:1px solid #e6eaf4;padding:14px 16px;margin-bottom:20px}
+.shortlistNextBox p{margin:0;font-size:14px;color:var(--ink);line-height:1.5}
+
+@media (width<=1020px){
+    .costWorkbench,.shortlistBoard{grid-template-columns:1fr}
+    .shortlistDrawer{position:static}
+}
+@media (width<=650px){
+    .shortlistCardNums{grid-template-columns:1fr}
+}
