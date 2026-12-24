@@ -88,7 +88,6 @@ header {
     overflow: hidden
 }
 
-.scene,
 header:after {
     z-index: -2;
     transform-origin: 70% 65%;
@@ -103,6 +102,53 @@ header:after {
     z-index: -1;
     background: linear-gradient(#fff, #0000 23%), linear-gradient(90deg, #f9fbffdd, #0000 64%);
     animation: none
+}
+
+/* Hero artwork (HeroHouse.jsx): a 2:1 canvas pinned to the bottom of the hero. */
+
+.hero-house {
+    container-type: size;
+    z-index: -2;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(#f5f3ff, #dcd4fb)
+}
+
+.hero-house-art {
+    --art-width: min(100cqw, 200cqh - 160px);
+    aspect-ratio: 2;
+    width: var(--art-width);
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    -webkit-mask-image: linear-gradient(90deg, #0000 4%, #000 46%), linear-gradient(#0000, #000 16%);
+    mask-image: linear-gradient(90deg, #0000 4%, #000 46%), linear-gradient(#0000, #000 16%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect
+}
+
+/* The layers must stay lined up, so they skip the slow zoom other pictures get. */
+.hero-house-art img {
+    animation: none
+}
+
+/* Phones and portrait tablets: the house sits under the form, centred. */
+
+@media (width<=760px),
+(aspect-ratio<=1) {
+    .hero-house {
+        background: 0 0;
+        top: auto;
+        height: 48%
+    }
+
+    .hero-house-art {
+        --art-width: 200cqh;
+        right: min(0px, 50cqw - var(--art-width) * .285);
+        -webkit-mask-image: linear-gradient(#0000, #000 22%);
+        mask-image: linear-gradient(#0000, #000 22%)
+    }
 }
 
 nav,
@@ -578,10 +624,6 @@ html.stop {
 }
 
 @media (aspect-ratio<=3/2) {
-    .scene {
-        background-position: 42%;
-        background-size: cover
-    }
 
     header:after {
         background: linear-gradient(#fff, #0000 22%), linear-gradient(90deg, #f9fbfffa, #f9fbff80 42%, #0000 65%)
@@ -630,11 +672,6 @@ html.stop {
     header {
         background: linear-gradient(#fff, #e6eaff);
         height: max(850px, 103svh)
-    }
-
-    .scene {
-        background-position: 84%;
-        top: 47%
     }
 
     header:after {
@@ -744,13 +781,6 @@ html.stop {
 
     dialog {
         padding: 24px
-    }
-}
-
-@media (aspect-ratio>=3/2) and (width>=761px) {
-    .scene {
-        background-position: 46%;
-        background-size: cover
     }
 }
 
@@ -886,9 +916,6 @@ footer {
 
 @media (width<=760px),
 (aspect-ratio<=1) {
-    .scene {
-        background-position: 66%
-    }
 
     .copy small {
         font-size: clamp(9px, 2.7vw, 12px)
@@ -956,23 +983,10 @@ header:after {
     background: linear-gradient(90deg, #fafbff 0%, #fafbffbb 28%, #0000 56%), linear-gradient(#fff, #0000 19%)
 }
 
-.tip {
-    filter: drop-shadow(0 0 15px #0ff);
-    transform-origin: 50%;
-    transform-box: fill-box;
-    animation: 1.5s infinite alternate light
-}
-
 @keyframes light {
     to {
         opacity: .45;
         transform: scale(1.7)
-    }
-}
-
-@keyframes drift {
-    to {
-        transform: scale(1.025)
     }
 }
 
@@ -1101,16 +1115,6 @@ header:after {
         font-size: 12px
     }
 
-    .scene {
-        width: max(170%, 760px);
-        height: 46%;
-        top: auto;
-        bottom: 0;
-        right: -18%;
-        -webkit-mask-image: linear-gradient(#0000, #000 12%);
-        mask-image: linear-gradient(#0000, #000 12%)
-    }
-
     header:after {
         background: linear-gradient(#fff, #0000 54%)
     }
@@ -1143,13 +1147,6 @@ header:after {
 (aspect-ratio<=1) {
     .signal {
         display: none
-    }
-
-    .scene {
-        height: 45%;
-        bottom: 4%;
-        -webkit-mask-image: linear-gradient(#0000, #000 12% 92%, #0000);
-        mask-image: linear-gradient(#0000, #000 12% 92%, #0000)
     }
 
     #pause {
@@ -1961,11 +1958,6 @@ dialog img.pilotLogo {
     .lookup button {
         gap: 5px;
         padding: 0 10px
-    }
-
-    .scene {
-        height: 48%;
-        bottom: 1%
     }
 }
 

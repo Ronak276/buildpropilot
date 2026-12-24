@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { HeroHouse } from './HeroHouse';
 import { Icon } from './Icon';
 import { PlatformMenu } from './PlatformMenu';
-
 
 export function HeaderHero({
   reducedMotion,
@@ -32,7 +32,7 @@ export function HeaderHero({
 
   return (
     <header id="top">
-      <div className="scene" role="img" aria-label="3D architectural neighborhood with highlighted property blueprint and ADU addition"></div>
+      <HeroHouse reducedMotion={reducedMotion} />
 
       <nav>
         <a className="brand shrink-0" href="#top">
