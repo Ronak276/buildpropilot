@@ -1,3 +1,5 @@
+import { Link, useLocation, useNavigate } from 'react-router';
+import { getToolPagePath } from '../config/homeownerTools';
 import { FAQ_ITEMS } from '../data/budgetAndDocs';
 import { FEATURES } from '../data/features';
 import { Icon } from './Icon';
@@ -21,17 +23,68 @@ export function FaqSection() {
 }
 
 export function Footer({ onOpenDemo, onOpenContact, onJumpToFeature }) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const isHome = pathname === '/';
+
+  const handleOpenDemo = () => {
+    if (onOpenDemo) {
+      onOpenDemo();
+    } else {
+      navigate('/contact');
+    }
+  };
+
+  const handleOpenContact = () => {
+    if (onOpenContact) {
+      onOpenContact();
+    } else {
+      navigate('/contact');
+    }
+  };
+
+  const renderSectionLink = (hash, label) =>
+    isHome ? (
+      <a href={hash}>{label}</a>
+    ) : (
+      <Link to={`/${hash}`}>{label}</Link>
+    );
+
+  const renderFeatureLink = (idx) => {
+    const label = FEATURES[idx][1];
+    if (isHome && onJumpToFeature) {
+      return (
+        <a
+          key={idx}
+          href="#agents"
+          onClick={(e) => {
+            e.preventDefault();
+            onJumpToFeature(idx, true);
+          }}
+        >
+          {label}
+        </a>
+      );
+    }
+    return (
+      <Link key={idx} to="/#agents">
+        {label}
+      </Link>
+    );
+  };
+
   return (
     <footer>
-        <div className="invite">
-          <h2>Explore your next home project.</h2>
-          <button className="demo primary" onClick={onOpenDemo}>
-            Book a demo <Icon name="ArrowRight" />
-          </button>
-        </div>
+      <div className="invite">
+        <h2>Explore your next home project.</h2>
+        <button className="demo primary" onClick={handleOpenDemo}>
+          Book a demo <Icon name="ArrowRight" />
+        </button>
+      </div>
 
-        <div className="directory">
-          <div>
+      <div className="directory">
+        <div>
+          {isHome ? (
             <a className="brand" href="#top">
               <img
                 className="pilotLogo"
@@ -39,66 +92,69 @@ export function Footer({ onOpenDemo, onOpenContact, onJumpToFeature }) {
                 alt="BuildProPilot"
               />
             </a>
-            <p>
-              Property insights and renovation planning for homeowners and real estate
-              agents.
-            </p>
-          </div>
-          <div>
-            <h4>Platform</h4>
-            <a href="#platform">Overview</a>
-            <a href="#agents">Property tools</a>
-            <a href="#workflow">Daily briefing</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenContact();
-              }}
-            >
-              Contact
-            </a>
-          </div>
-          <div id="planning">
-            <h4>For real estate agents</h4>
-            <a href="#documents">Document review</a>
-            {PLANNING_LINKS.map((idx) => (
-              <a
-                key={idx}
-                href="#agents"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onJumpToFeature(idx, true);
-                }}
-              >
-                {FEATURES[idx][1]}
-              </a>
-            ))}
-          </div>
-          <div id="field">
-            <h4>For homeowners</h4>
-            <a href="#budget">Renovation calculator</a>
-            {FIELD_LINKS.map((idx) => (
-              <a
-                key={idx}
-                href="#agents"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onJumpToFeature(idx, true);
-                }}
-              >
-                {FEATURES[idx][1]}
-              </a>
-            ))}
-          </div>
+          ) : (
+            <Link className="brand" to="/">
+              <img
+                className="pilotLogo"
+                src="/buildpropilot-logo.svg"
+                alt="BuildProPilot"
+              />
+            </Link>
+          )}
+          <p>
+            Property insights and renovation planning for homeowners and real estate
+            agents.
+          </p>
         </div>
+        <div>
+          <h4>Platform</h4>
+          {renderSectionLink('#platform', 'Overview')}
+          <Link to="/homeowners/daily-briefing">Daily briefing</Link>
+          {renderSectionLink('#pricing', 'Pricing')}
+          {renderSectionLink('#faq', 'FAQ')}
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleOpenContact();
+            }}
+          >
+            Contact
+          </a>
+        </div>
+        <div id="planning">
+          <h4>For real estate agents</h4>
+          {renderSectionLink('#documents', 'Document review')}
+          {PLANNING_LINKS.map((idx) => renderFeatureLink(idx))}
+        </div>
+        <div id="field">
+          <h4>For homeowners</h4>
+          {renderSectionLink('#budget', 'Renovation calculator')}
+          {FIELD_LINKS.map((idx) => {
+            const toolPagePath = getToolPagePath(idx);
+            return toolPagePath ? (
+              <Link key={idx} to={toolPagePath}>
+                {FEATURES[idx][1]}
+              </Link>
+            ) : (
+              renderFeatureLink(idx)
+            );
+          })}
+        </div>
+      </div>
 
-        <div className="legal">
-          <span>© 2026 BuildProPilot. All rights reserved.</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
-      </footer>
+      <div className="legal">
+        <span>© 2026 BuildProPilot. All rights reserved.</span>
+        <a
+          href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          Back to top ↑
+        </a>
+      </div>
+    </footer>
   );
 }

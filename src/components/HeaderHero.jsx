@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { FEATURES } from '../data/features';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { Icon } from './Icon';
+import { PlatformMenu } from './PlatformMenu';
 
 const MAP_IMG = '/assets/map-base-Deh6w6ZF.webp';
 const BUDDY_IMG = '/assets/buddy-CW-5mRYf.webp';
@@ -17,6 +20,7 @@ export function HeaderHero({
   parcelInputRef,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const compactMenu = useMediaQuery('(max-width: 950px)'); // same width as #menu in main.css
   const [pilotReady, setPilotReady] = useState(false);
   const [signalIndex, setSignalIndex] = useState(10);
   const [address, setAddress] = useState('');
@@ -225,9 +229,8 @@ export function HeaderHero({
           className={menuOpen ? 'open' : undefined}
           onClick={() => setMenuOpen(false)}
         >
-          <a href="#platform">Platform</a>
-          <a href="#agents">Property tools</a>
-          <a href="#workflow">Daily briefing</a>
+          <PlatformMenu compact={compactMenu} />
+          <Link to="/homeowners/daily-briefing">Daily briefing</Link>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
           <a

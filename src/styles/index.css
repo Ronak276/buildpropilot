@@ -1,0 +1,199 @@
+/*
+ * Layer order decides which styles win: later layers beat earlier ones.
+ * main.css styles bare tags (header, section, button...), so it sits in "legacy",
+ * below Tailwind. Tailwind's global reset is left out on purpose because it would
+ * change the home page. Tool pages get their own reset inside .tool-page.
+ */
+@layer theme, legacy, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './main.css' layer(legacy);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme inline {
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-background: var(--tp-background);
+  --color-foreground: var(--tp-foreground);
+  --color-card: var(--tp-background);
+  --color-card-foreground: var(--tp-foreground);
+  --color-popover: var(--tp-background);
+  --color-popover-foreground: var(--tp-foreground);
+  --color-primary: var(--tp-primary);
+  --color-primary-foreground: var(--tp-background);
+  --color-secondary: var(--tp-soft);
+  --color-secondary-foreground: var(--tp-foreground);
+  --color-muted: var(--tp-soft);
+  --color-muted-foreground: var(--tp-muted);
+  --color-accent: var(--tp-tint);
+  --color-accent-foreground: var(--tp-primary);
+  --color-destructive: var(--tp-danger);
+  --color-border: var(--tp-border);
+  --color-input: var(--tp-border);
+  --color-ring: var(--tp-primary);
+  --color-success: var(--tp-success);
+  --color-warning: var(--tp-warning);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Named --tp-* because main.css already uses --muted and --blue. */
+:root {
+  --tp-background: #fff;
+  --tp-foreground: #0c1937;
+  --tp-primary: #424afa;
+  --tp-soft: #f6f7ff;
+  --tp-tint: #eceeff;
+  --tp-muted: #4a5672;
+  --tp-border: #dfe4f2;
+  --tp-success: #0f7a55;
+  --tp-warning: #8a5200;
+  --tp-danger: #b42318;
+}
+
+@layer base {
+  .tool-page {
+    min-height: 100svh;
+    background: var(--tp-background);
+    color: var(--tp-foreground);
+    font-family: 'Inter Variable', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* 1. Undo the bare tag styles from main.css. */
+  .tool-page
+    :where(header, nav, main, section, footer, article, h1, h2, h3, h4, p, small, ul, ol, dl, dt, dd, figure, button, input, a, img, em) {
+    all: revert;
+  }
+
+  .tool-page header::after {
+    content: none;
+  }
+
+  /* 2. A small reset, limited to tool pages. */
+  .tool-page :where(*, ::before, ::after) {
+    box-sizing: border-box;
+    border: 0 solid var(--tp-border);
+  }
+
+  .tool-page :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .tool-page :where(ul, ol) {
+    list-style: none;
+  }
+
+  .tool-page :where(a, button) {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tool-page :where(button) {
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .tool-page :where(img, svg) {
+    display: block;
+    max-width: 100%;
+  }
+
+  .tool-page :where(a, button):focus-visible {
+    outline: none;
+  }
+}
+
+/* Shared look of tool pages. Values match the home page (main.css). */
+@layer components {
+  .tp-shell {
+    width: 88%;
+    max-width: 1450px;
+    margin-inline: auto;
+  }
+
+  .tp-section {
+    padding-block: clamp(72px, 8vw, 128px);
+  }
+
+  .tp-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--tp-primary);
+    font-size: 13px;
+    font-weight: 630;
+    letter-spacing: 0.015em;
+  }
+
+  .tp-h1,
+  .tp-h2 {
+    font-weight: 585;
+    line-height: 1.02;
+    letter-spacing: -0.07em;
+    text-wrap: balance;
+  }
+
+  .tp-h1 {
+    font-size: clamp(44px, 4.8vw, 78px);
+  }
+
+  .tp-h2 {
+    font-size: clamp(40px, 4.8vw, 84px);
+  }
+
+  .tp-lead {
+    max-width: 56ch;
+    color: #45516b;
+    font-size: clamp(17px, 1.3vw, 21px);
+    font-weight: 420;
+    line-height: 1.55;
+  }
+
+  /* Bottom padding keeps letters like "g" from being cut off. */
+  .tp-gradient-text {
+    padding-bottom: 0.12em;
+    color: transparent;
+    background: linear-gradient(105deg, #2558ff, #7940ef);
+    background-clip: text;
+  }
+
+  .tp-wash {
+    background: linear-gradient(112deg, #fafbff 22%, #edeeff 61%, #e0e6ff);
+  }
+
+  .tp-card {
+    border: 1px solid var(--tp-border);
+    background: #fff;
+    box-shadow: 0 16px 40px #1a2c6314;
+  }
+}
