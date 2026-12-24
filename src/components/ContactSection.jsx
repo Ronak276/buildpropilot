@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { saveContact } from '../data/adminStorage';
+import { submitContact } from '../lib/supabase';
 import { Icon } from './Icon';
 
 export function ContactSection() {
@@ -8,15 +9,33 @@ export function ContactSection() {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(null);
+  const [errorMsg, setErrorMsg] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    saveContact({ name, email, topic: message });
-    setSent(`Thanks ${name.trim()}! We received your message and will reply to ${email.trim()}.`);
-    setName('');
-    setEmail('');
-    setPhone('');
-    setMessage('');
+    setSent(null);
+    setErrorMsg(null);
+    setIsSubmitting(true);
+
+    try {
+      await submitContact({
+        fullName: name,
+        email,
+        phone,
+        message,
+      });
+      saveContact({ name, email, topic: message });
+      setSent(`Thanks ${name.trim()}! We received your message and will reply to ${email.trim()}.`);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setMessage('');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to send message right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -50,6 +69,20 @@ export function ContactSection() {
           {sent && (
             <div className="adminNotice" role="status">
               {sent}
+            </div>
+          )}
+
+          {errorMsg && (
+            <div
+              className="adminNotice"
+              role="alert"
+              style={{
+                background: '#fef2f2',
+                borderColor: '#fecaca',
+                color: '#b91c1c',
+              }}
+            >
+              {errorMsg}
             </div>
           )}
 
@@ -115,8 +148,12 @@ export function ContactSection() {
               />
             </label>
 
-            <button type="submit" className="primary adminSubmit">
-              Send message <Icon name="ArrowRight" />
+            <button
+              type="submit"
+              className="primary adminSubmit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Sending...' : 'Send message'} <Icon name="ArrowRight" />
             </button>
           </form>
         </div>

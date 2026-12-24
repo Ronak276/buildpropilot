@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { saveContact, saveSignup } from '../data/adminStorage';
+import { submitContact, supabase } from '../lib/supabase';
 
 export function AdminPage({
   onBack,
@@ -7,15 +8,68 @@ export function AdminPage({
   contactOnly = false,
   signupOnly = false,
 }) {
+  const isDashboard = !contactOnly && !signupOnly;
   const [tab, setTab] = useState(
     contactOnly ? 'contact' : signupOnly ? 'signup' : initialTab
   );
   const [submitted, setSubmitted] = useState(null);
+  const [errorMsg, setErrorMsg] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Admin dashboard state
+  const [adminTab, setAdminTab] = useState('signups');
+  const [signups, setSignups] = useState([]);
+  const [contacts, setContacts] = useState([]);
+  const [loadingDashboard, setLoadingDashboard] = useState(false);
+  const [dashboardError, setDashboardError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     setTab(contactOnly ? 'contact' : signupOnly ? 'signup' : initialTab);
     setSubmitted(null);
+    setErrorMsg(null);
   }, [initialTab, contactOnly, signupOnly]);
+
+  const fetchDashboardData = async () => {
+    setLoadingDashboard(true);
+    setDashboardError(null);
+    try {
+      const [signupsRes, contactsRes] = await Promise.all([
+        supabase
+          .from('signups')
+          .select('id, full_name, email, role, created_at')
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('contacts')
+          .select('id, full_name, email, phone, message, created_at')
+          .order('created_at', { ascending: false }),
+      ]);
+
+      if (signupsRes.error) {
+        setDashboardError(signupsRes.error.message);
+      } else {
+        setSignups(signupsRes.data ?? []);
+      }
+
+      if (contactsRes.error) {
+        setDashboardError((prev) =>
+          prev ? `${prev} | ${contactsRes.error.message}` : contactsRes.error.message
+        );
+      } else {
+        setContacts(contactsRes.data ?? []);
+      }
+    } catch (err) {
+      setDashboardError(err?.message || 'Failed to load admin records.');
+    } finally {
+      setLoadingDashboard(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isDashboard) {
+      fetchDashboardData();
+    }
+  }, [isDashboard]);
 
   // Signup form state
   const [signupName, setSignupName] = useState('');
@@ -30,38 +84,116 @@ export function AdminPage({
   const [contactMessage, setContactMessage] = useState('');
 
   useEffect(() => {
+    if (isDashboard) {
+      document.title = 'Admin — Signups | BuildProPilot';
+      return;
+    }
     document.title =
       tab === 'signup'
         ? 'Sign up | BuildProPilot'
         : 'Contact | BuildProPilot';
-  }, [tab]);
+  }, [tab, isDashboard]);
 
-  const handleSignupSubmit = (e) => {
+  const handleSignupSubmit = async (e) => {
     e.preventDefault();
-    saveSignup({
-      name: signupName,
-      email: signupEmail,
-      address: signupRole,
-    });
-    setSubmitted(`Account created for ${signupName.trim()} (${signupEmail.trim()}).`);
-    setSignupName('');
-    setSignupEmail('');
-    setSignupPassword('');
+    setSubmitted(null);
+    setErrorMsg(null);
+    setIsSubmitting(true);
+
+    const name = signupName.trim();
+    const email = signupEmail.trim();
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password: signupPassword,
+        options: {
+          data: {
+            full_name: name,
+            role: signupRole,
+          },
+        },
+      });
+
+      if (error) {
+        setErrorMsg(error.message);
+        return;
+      }
+
+      saveSignup({
+        name,
+        email,
+        address: signupRole,
+      });
+
+      const needsConfirmation = !data.session;
+      setSubmitted(
+        needsConfirmation
+          ? `Account created for ${name} (${email}). Please check your email to confirm.`
+          : `Account created for ${name} (${email}).`
+      );
+      setSignupName('');
+      setSignupEmail('');
+      setSignupPassword('');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to sign up right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
-    saveContact({
-      name: contactName,
-      email: contactEmail,
-      topic: contactMessage,
-    });
-    setSubmitted(`Message received from ${contactName.trim()}. We will reach out at ${contactEmail.trim()}.`);
-    setContactName('');
-    setContactEmail('');
-    setContactPhone('');
-    setContactMessage('');
+    setSubmitted(null);
+    setErrorMsg(null);
+    setIsSubmitting(true);
+
+    const name = contactName.trim();
+    const email = contactEmail.trim();
+
+    try {
+      await submitContact({
+        fullName: name,
+        email,
+        phone: contactPhone,
+        message: contactMessage,
+      });
+      saveContact({
+        name,
+        email,
+        topic: contactMessage,
+      });
+      setSubmitted(`Message received from ${name}. We will reach out at ${email}.`);
+      setContactName('');
+      setContactEmail('');
+      setContactPhone('');
+      setContactMessage('');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to send message right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const q = searchQuery.trim().toLowerCase();
+  const filteredSignups = signups.filter((item) => {
+    if (!q) return true;
+    return (
+      (item.full_name || '').toLowerCase().includes(q) ||
+      (item.email || '').toLowerCase().includes(q) ||
+      (item.role || '').toLowerCase().includes(q)
+    );
+  });
+
+  const filteredContacts = contacts.filter((item) => {
+    if (!q) return true;
+    return (
+      (item.full_name || '').toLowerCase().includes(q) ||
+      (item.email || '').toLowerCase().includes(q) ||
+      (item.phone || '').toLowerCase().includes(q) ||
+      (item.message || '').toLowerCase().includes(q)
+    );
+  });
 
   return (
     <div className="adminPage">
@@ -79,12 +211,189 @@ export function AdminPage({
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot"
           />
+          {isDashboard && <span className="adminBadge">Admin</span>}
         </a>
         <button type="button" className="adminBack" onClick={onBack}>
           ← Back to website
         </button>
       </div>
 
+      {isDashboard ? (
+        <main className="adminMain">
+          <div className="adminHead">
+            <div>
+              <h1>{adminTab === 'signups' ? 'Signed up users' : 'Contact messages'}</h1>
+              <p>
+                {adminTab === 'signups'
+                  ? 'Live list of accounts created via BuildProPilot.'
+                  : 'Live messages submitted via the Contact form.'}
+              </p>
+            </div>
+            <div className="adminStats">
+              <div>
+                <b>{signups.length}</b>
+                <span>Signups</span>
+              </div>
+              <div>
+                <b>{contacts.length}</b>
+                <span>Contacts</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="adminControls">
+            <div className="adminTabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={adminTab === 'signups'}
+                aria-pressed={adminTab === 'signups'}
+                onClick={() => {
+                  setAdminTab('signups');
+                  setSearchQuery('');
+                }}
+              >
+                Signups ({signups.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={adminTab === 'contacts'}
+                aria-pressed={adminTab === 'contacts'}
+                onClick={() => {
+                  setAdminTab('contacts');
+                  setSearchQuery('');
+                }}
+              >
+                Contacts ({contacts.length})
+              </button>
+            </div>
+
+            <div className="adminActions">
+              <input
+                type="search"
+                placeholder={
+                  adminTab === 'signups'
+                    ? 'Search by name, email, or role...'
+                    : 'Search by name, email, phone, or message...'
+                }
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <button
+                type="button"
+                className="adminClear"
+                onClick={fetchDashboardData}
+                disabled={loadingDashboard}
+              >
+                {loadingDashboard ? 'Refreshing...' : 'Refresh'}
+              </button>
+            </div>
+          </div>
+
+          {dashboardError && (
+            <div
+              className="adminNotice"
+              role="alert"
+              style={{
+                background: '#fef2f2',
+                borderColor: '#fecaca',
+                color: '#b91c1c',
+              }}
+            >
+              {dashboardError}
+            </div>
+          )}
+
+          {adminTab === 'signups' ? (
+            loadingDashboard && signups.length === 0 ? (
+              <div className="adminEmpty">
+                <h3>Loading signups...</h3>
+                <p>Fetching records from Supabase.</p>
+              </div>
+            ) : filteredSignups.length === 0 ? (
+              <div className="adminEmpty">
+                <h3>No signups found</h3>
+                <p>
+                  {q
+                    ? 'Try a different search term.'
+                    : 'New accounts from /signup will appear here.'}
+                </p>
+              </div>
+            ) : (
+              <div className="adminTableWrap">
+                <table className="adminTable">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Signed up</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredSignups.map((row) => (
+                      <tr key={row.id}>
+                        <td>{row.full_name || '—'}</td>
+                        <td>{row.email}</td>
+                        <td>{row.role}</td>
+                        <td className="adminTime">
+                          {row.created_at
+                            ? new Date(row.created_at).toLocaleString()
+                            : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          ) : loadingDashboard && contacts.length === 0 ? (
+            <div className="adminEmpty">
+              <h3>Loading contact messages...</h3>
+              <p>Fetching records from Supabase.</p>
+            </div>
+          ) : filteredContacts.length === 0 ? (
+            <div className="adminEmpty">
+              <h3>No contact messages found</h3>
+              <p>
+                {q
+                  ? 'Try a different search term.'
+                  : 'Submissions from /contact will appear here.'}
+              </p>
+            </div>
+          ) : (
+            <div className="adminTableWrap">
+              <table className="adminTable">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredContacts.map((row) => (
+                    <tr key={row.id}>
+                      <td>{row.full_name || '—'}</td>
+                      <td>{row.email}</td>
+                      <td>{row.phone || '—'}</td>
+                      <td>{row.message}</td>
+                      <td className="adminTime">
+                        {row.created_at
+                          ? new Date(row.created_at).toLocaleString()
+                          : '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </main>
+      ) : (
       <main className="adminAuthMain">
         <div className="adminCard">
           {!contactOnly && !signupOnly && (
@@ -119,6 +428,20 @@ export function AdminPage({
           {submitted && (
             <div className="adminNotice" role="status">
               {submitted}
+            </div>
+          )}
+
+          {errorMsg && (
+            <div
+              className="adminNotice"
+              role="alert"
+              style={{
+                background: '#fef2f2',
+                borderColor: '#fecaca',
+                color: '#b91c1c',
+              }}
+            >
+              {errorMsg}
             </div>
           )}
 
@@ -193,8 +516,12 @@ export function AdminPage({
                 </select>
               </label>
 
-              <button type="submit" className="primary adminSubmit">
-                Sign up →
+              <button
+                type="submit"
+                className="primary adminSubmit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Signing up...' : 'Sign up →'}
               </button>
             </form>
           ) : (
@@ -265,13 +592,18 @@ export function AdminPage({
                 />
               </label>
 
-              <button type="submit" className="primary adminSubmit">
-                Send message →
+              <button
+                type="submit"
+                className="primary adminSubmit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Sending...' : 'Send message →'}
               </button>
             </form>
           )}
         </div>
       </main>
+      )}
     </div>
   );
 }
