@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { saveContact } from '../data/adminStorage';
-import { submitContact } from '../lib/supabase';
+import {
+  MAX_MESSAGE_LENGTH,
+  MAX_NAME_LENGTH,
+  submitContact,
+  validateContactFields,
+} from '../lib/supabase';
 import { Icon } from './Icon';
 
 export function ContactSection() {
@@ -10,12 +15,26 @@ export function ContactSection() {
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(null);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSent(null);
     setErrorMsg(null);
+
+    const errors = validateContactFields({
+      fullName: name,
+      email,
+      phone,
+      message,
+    });
+    if (errors) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setFieldErrors({});
     setIsSubmitting(true);
 
     try {
@@ -89,23 +108,37 @@ export function ContactSection() {
           <form
             className="adminForm"
             autoComplete="off"
+            noValidate
             onSubmit={handleSubmit}
           >
             <label>
-              Full name
+              Full name <span className="reqStar">*</span>
               <input
                 type="text"
                 name="home_contact_name"
                 required
+                maxLength={MAX_NAME_LENGTH}
                 autoComplete="off"
                 placeholder="Enter your name"
+                className={fieldErrors.fullName ? 'fieldInvalid' : undefined}
+                aria-invalid={Boolean(fieldErrors.fullName)}
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (fieldErrors.fullName) {
+                    setFieldErrors((prev) => ({ ...prev, fullName: undefined }));
+                  }
+                }}
               />
+              {fieldErrors.fullName && (
+                <span className="fieldError" role="alert">
+                  {fieldErrors.fullName}
+                </span>
+              )}
             </label>
 
             <label>
-              Email address
+              Email address <span className="reqStar">*</span>
               <input
                 type="email"
                 name="home_contact_email"
@@ -116,9 +149,21 @@ export function ContactSection() {
                 }}
                 autoComplete="off"
                 placeholder="you@example.com"
+                className={fieldErrors.email ? 'fieldInvalid' : undefined}
+                aria-invalid={Boolean(fieldErrors.email)}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (fieldErrors.email) {
+                    setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                  }
+                }}
               />
+              {fieldErrors.email && (
+                <span className="fieldError" role="alert">
+                  {fieldErrors.email}
+                </span>
+              )}
             </label>
 
             <label>
@@ -132,20 +177,48 @@ export function ContactSection() {
                 }}
                 autoComplete="off"
                 placeholder="+91 98765 43210"
+                className={fieldErrors.phone ? 'fieldInvalid' : undefined}
+                aria-invalid={Boolean(fieldErrors.phone)}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (fieldErrors.phone) {
+                    setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+                  }
+                }}
               />
+              {fieldErrors.phone && (
+                <span className="fieldError" role="alert">
+                  {fieldErrors.phone}
+                </span>
+              )}
             </label>
 
             <label>
-              Message
+              Message <span className="reqStar">*</span>
               <textarea
                 rows={4}
                 required
+                maxLength={MAX_MESSAGE_LENGTH}
                 placeholder="Tell us what you need help with..."
+                className={fieldErrors.message ? 'fieldInvalid' : undefined}
+                aria-invalid={Boolean(fieldErrors.message)}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (fieldErrors.message) {
+                    setFieldErrors((prev) => ({ ...prev, message: undefined }));
+                  }
+                }}
               />
+              <span className="charCount">
+                {message.length} / {MAX_MESSAGE_LENGTH}
+              </span>
+              {fieldErrors.message && (
+                <span className="fieldError" role="alert">
+                  {fieldErrors.message}
+                </span>
+              )}
             </label>
 
             <button
