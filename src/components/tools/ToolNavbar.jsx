@@ -22,14 +22,14 @@ export function ToolNavbar() {
     <header className="sticky top-0 z-40 border-b bg-white">
       <nav
         aria-label="Main"
-        className="tp-shell flex h-[79px] items-center justify-between gap-4"
+        className="tp-shell flex h-16 items-center justify-between gap-4"
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
       >
         <Link to="/" className="shrink-0 max-lg:mr-auto">
           <img
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot home"
-            className="w-[clamp(125px,39vw,154px)] lg:w-[187px]"
+            className="h-7 w-auto"
           />
         </Link>
         <div
@@ -58,17 +58,17 @@ export function ToolNavbar() {
             Create your account →
           </Link>
         </div>
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             to="/signup"
-            className="group hidden sm:inline-flex h-12 items-center gap-2 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-[14px] font-semibold whitespace-nowrap text-white shadow-[0_10px_30px_#414bf94d] hover:text-white hover:brightness-110 lg:px-5 lg:text-[15px]"
+            className="group hidden sm:inline-flex h-8 items-center gap-1.5 bg-linear-90 from-[#424afa] to-[#7940ef] px-3 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-[0_4px_14px_#414bf933] hover:text-white hover:brightness-110"
           >
             Create your account
-            <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-          <Button asChild className="h-10 bg-foreground px-3 text-[13px] whitespace-nowrap hover:bg-foreground/90 sm:h-12 sm:px-6 sm:text-[15px]">
+          <Button asChild className="h-8 bg-foreground px-3 text-[12.5px] whitespace-nowrap hover:bg-foreground/90">
             <Link to="/contact">
-              Book a demo <ArrowUpRight aria-hidden="true" className="max-sm:hidden" />
+              Book a demo <ArrowUpRight aria-hidden="true" className="size-3.5 max-sm:hidden" />
             </Link>
           </Button>
         </div>

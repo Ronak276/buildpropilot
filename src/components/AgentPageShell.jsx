@@ -97,10 +97,33 @@ export function AgentPageShell({
             >
               Contact
             </a>
+            <a
+              href="/signup"
+              className="sm:hidden font-semibold text-[#424afa]"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenSignup();
+              }}
+            >
+              Create your account →
+            </a>
           </div>
-          <button className="navcta demo" onClick={onOpenDemo}>
-            Book a demo <Icon name="ArrowUpRight" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2 max-[950px]:ml-auto">
+            <a
+              href="/signup"
+              className="group hidden sm:inline-flex h-8 items-center gap-1.5 bg-linear-90 from-[#424afa] to-[#7940ef] px-3 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-[0_4px_14px_#414bf933] hover:text-white hover:brightness-110"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenSignup();
+              }}
+            >
+              Create your account
+              <Icon name="ArrowRight" className="size-3.5! transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+            <button className="navcta demo max-[950px]:ml-0! whitespace-nowrap" onClick={onOpenDemo}>
+              Book a demo <Icon name="ArrowUpRight" />
+            </button>
+          </div>
           <button
             id="menu"
             type="button"

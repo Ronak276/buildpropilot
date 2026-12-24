@@ -5336,7 +5336,8 @@ body:has(#fullBrief[open]) {
 .agentPage{min-height:100svh;background:linear-gradient(180deg,#f6f8ff 0,#fff 320px);color:var(--ink)}
 .agentNavWrap{position:sticky;top:0;z-index:40;background:#fffffff0;backdrop-filter:blur(14px);border-bottom:1px solid #e1e6f4;padding:0 var(--pad)}
 .agentNav{height:64px;margin:0;display:flex;align-items:center;justify-content:space-between;position:relative}
-.agentNav .navcta,.agentNav .pilotLogo{max-height:40px}
+.agentNav .navcta{height:32px;padding:0 12px;font-size:12.5px;gap:6px}
+.agentNav .navcta svg.lucide{width:14px;height:14px}
 .agentNav .pilotLogo{height:28px;width:auto}
 
 .agentMain{width:88%;max-width:1450px;margin:auto;padding-bottom:84px}
