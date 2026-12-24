@@ -129,13 +129,21 @@ export function VideoSection({ reducedMotion, blocked }) {
               aria-label="Play the video with sound"
               className="group absolute inset-0 cursor-pointer focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-inset"
             >
-              <span className="absolute top-2 right-2 inline-flex h-11 items-center gap-2.5 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-sm font-semibold text-white shadow-[0_10px_30px_#0c193766] transition-[filter] group-hover:brightness-110 md:top-5 md:right-5 md:h-14 md:px-6 md:text-base">
+              <span
+                className={
+                  playing
+                    ? 'absolute top-2 right-2 inline-flex size-11 items-center justify-center bg-linear-90 from-[#424afa] to-[#7940ef] text-white shadow-[0_10px_30px_#0c193766] transition-[filter] group-hover:brightness-110 md:top-5 md:right-5 md:size-12'
+                    : 'absolute top-2 right-2 inline-flex h-11 items-center gap-2.5 bg-linear-90 from-[#424afa] to-[#7940ef] px-4 text-sm font-semibold text-white shadow-[0_10px_30px_#0c193766] transition-[filter] group-hover:brightness-110 md:top-5 md:right-5 md:h-14 md:px-6 md:text-base'
+                }
+              >
                 {playing ? (
                   <Volume2 aria-hidden="true" className="size-5!" />
                 ) : (
-                  <Play aria-hidden="true" className="size-4! fill-current" />
+                  <>
+                    <Play aria-hidden="true" className="size-4! fill-current" />
+                    Play video
+                  </>
                 )}
-                {playing ? 'Play with sound' : 'Play video'}
               </span>
             </button>
           )}

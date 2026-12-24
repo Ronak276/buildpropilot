@@ -5335,7 +5335,9 @@ body:has(#fullBrief[open]) {
 /* Dedicated Real Estate Agent pages (/agents/:slug) */
 .agentPage{min-height:100svh;background:linear-gradient(180deg,#f6f8ff 0,#fff 320px);color:var(--ink)}
 .agentNavWrap{position:sticky;top:0;z-index:40;background:#fffffff0;backdrop-filter:blur(14px);border-bottom:1px solid #e1e6f4;padding:0 var(--pad)}
-.agentNav{height:82px;margin:0;display:flex;align-items:center;justify-content:space-between;position:relative}
+.agentNav{height:64px;margin:0;display:flex;align-items:center;justify-content:space-between;position:relative}
+.agentNav .navcta,.agentNav .pilotLogo{max-height:40px}
+.agentNav .pilotLogo{height:28px;width:auto}
 
 .agentMain{width:88%;max-width:1450px;margin:auto;padding-bottom:84px}
 .agentMain section{padding:56px 0;border-bottom:1px solid #e1e6f4}
@@ -5838,7 +5840,7 @@ body:has(#fullBrief[open]) {
 
 
 /* Fixed navbar on homepage across all scrolling */
-header > nav {
+header#top > nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -5846,13 +5848,31 @@ header > nav {
     z-index: 40;
     margin: 0;
     padding: 0 var(--pad);
-    height: 82px;
-    background: #fffffff0;
+    height: 64px;
+    background: #fffffff2;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid #e1e6f4;
 }
 
+header#top > nav .pilotLogo {
+    height: 28px;
+    width: auto;
+}
+
+header#top > nav .navcta,
+header#top > nav .primary {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    gap: 6px;
+}
+
+header#top > nav .navcta svg.lucide {
+    width: 14px;
+    height: 14px;
+}
+
 section[id] {
-    scroll-margin-top: 86px;
+    scroll-margin-top: 68px;
 }
