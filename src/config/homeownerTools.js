@@ -1,3 +1,5 @@
+import { formatPrice, getPlan } from './plans';
+
 /**
  * The 9 homeowner tools, in menu order.
  * - featureIndex: position in src/data/features.js (the home page demo)
@@ -26,8 +28,8 @@ export function getToolPagePath(featureIndex) {
   return tool ? `/homeowners/${tool.slug}` : null;
 }
 
-/** Same question on every tool page. Keep in step with src/components/PricingSection.jsx */
+/** Same question on every tool page. The price comes from src/config/plans.js */
 export const PRICE_QUESTION = {
   question: 'What does it cost?',
-  answer: 'The Homeowner plan is $19 a month, or $180 for a year.',
+  answer: `The Homeowner plan is ${formatPrice(getPlan('homeowner').monthly)} a month and covers 1 active project.`,
 };

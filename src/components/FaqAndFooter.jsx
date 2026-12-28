@@ -1,16 +1,14 @@
 import { Link, useLocation, useNavigate } from 'react-router';
-import { getToolPagePath } from '../config/homeownerTools';
+import { PLATFORM_MENU } from '../config/platformMenu';
 import { FAQ_ITEMS } from '../data/budgetAndDocs';
-import { FEATURES } from '../data/features';
 import { Icon } from './Icon';
 
-const PLANNING_LINKS = [10, 11, 2, 17, 9];
-const FIELD_LINKS = [16, 12, 13, 14, 6];
+const [HOMEOWNERS, AGENTS] = PLATFORM_MENU;
 
 export function FaqSection() {
   return (
     <section id="faq">
-      <small>06 / FAQ</small>
+      <small>07 / FAQ</small>
       <h2>Common questions.</h2>
       {FAQ_ITEMS.map((item) => (
         <details key={item.q}>
@@ -22,7 +20,8 @@ export function FaqSection() {
   );
 }
 
-export function Footer({ onOpenDemo, onOpenContact, onJumpToFeature }) {
+/** Every page of the site is linked here. Tool pages come from src/config/platformMenu.js */
+export function Footer({ onOpenDemo }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isHome = pathname === '/';
@@ -35,14 +34,6 @@ export function Footer({ onOpenDemo, onOpenContact, onJumpToFeature }) {
     }
   };
 
-  const handleOpenContact = () => {
-    if (onOpenContact) {
-      onOpenContact();
-    } else {
-      navigate('/contact');
-    }
-  };
-
   const renderSectionLink = (hash, label) =>
     isHome ? (
       <a href={hash}>{label}</a>
@@ -50,28 +41,12 @@ export function Footer({ onOpenDemo, onOpenContact, onJumpToFeature }) {
       <Link to={`/${hash}`}>{label}</Link>
     );
 
-  const renderFeatureLink = (idx) => {
-    const label = FEATURES[idx][1];
-    if (isHome && onJumpToFeature) {
-      return (
-        <a
-          key={idx}
-          href="#agents"
-          onClick={(e) => {
-            e.preventDefault();
-            onJumpToFeature(idx, true);
-          }}
-        >
-          {label}
-        </a>
-      );
-    }
-    return (
-      <Link key={idx} to="/#agents">
-        {label}
+  const renderToolLinks = (group) =>
+    group.links.map((link) => (
+      <Link key={link.name} to={link.to}>
+        {link.name}
       </Link>
-    );
-  };
+    ));
 
   return (
     <footer>
@@ -110,36 +85,20 @@ export function Footer({ onOpenDemo, onOpenContact, onJumpToFeature }) {
           <h4>Platform</h4>
           {renderSectionLink('#platform', 'Overview')}
           <Link to="/homeowners/daily-briefing">Daily briefing</Link>
-          {renderSectionLink('#pricing', 'Pricing')}
+          {renderSectionLink('#documents', 'Document review')}
+          <Link to="/agents/renovation-estimates">Renovation calculator</Link>
+          <Link to="/pricing">Pricing</Link>
           {renderSectionLink('#faq', 'FAQ')}
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleOpenContact();
-            }}
-          >
-            Contact
-          </a>
+          <Link to="/contact">Contact</Link>
+          <Link to="/signup">Create your account</Link>
         </div>
         <div id="planning">
-          <h4>For real estate agents</h4>
-          {renderSectionLink('#documents', 'Document review')}
-          {PLANNING_LINKS.map((idx) => renderFeatureLink(idx))}
+          <h4>{AGENTS.title}</h4>
+          {renderToolLinks(AGENTS)}
         </div>
         <div id="field">
-          <h4>For homeowners</h4>
-          {renderSectionLink('#budget', 'Renovation calculator')}
-          {FIELD_LINKS.map((idx) => {
-            const toolPagePath = getToolPagePath(idx);
-            return toolPagePath ? (
-              <Link key={idx} to={toolPagePath}>
-                {FEATURES[idx][1]}
-              </Link>
-            ) : (
-              renderFeatureLink(idx)
-            );
-          })}
+          <h4>{HOMEOWNERS.title}</h4>
+          {renderToolLinks(HOMEOWNERS)}
         </div>
       </div>
 

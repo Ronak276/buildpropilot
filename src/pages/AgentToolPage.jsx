@@ -73,7 +73,6 @@ export function AgentToolPage({ slug }) {
         onOpenContact={() => navigate('/contact')}
         onOpenSignup={() => navigate('/signup')}
         onOpenDemo={() => setModalState({ type: 'demo' })}
-        onJumpToFeature={() => navigate('/#agents')}
         onSubmitAddress={(address) => setModalState({ type: 'signup', address })}
       >
         <PageComponent {...sharedProps} />

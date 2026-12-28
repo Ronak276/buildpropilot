@@ -1,11 +1,7 @@
 import { FEATURES } from '@/data/features';
 import { HOMEOWNER_TOOLS } from './homeownerTools';
 
-/**
- * Real estate agent tools have no pages of their own yet. Their links open the
- * example on the home page (see `state.feature` in HomePage.jsx).
- * When a page is ready, add `to: '/agents/...'` to its line here.
- */
+/** The 9 real estate agent pages. featureIndex: position in src/data/features.js (name and icon). */
 const AGENT_TOOLS = [
   { featureIndex: 10, to: '/agents/address-and-zoning' },
   { featureIndex: 11, to: '/agents/build-options' },
@@ -33,12 +29,11 @@ export const PLATFORM_MENU = [
   {
     id: 'agents',
     title: 'For real estate agents',
-    text: 'Live examples on the home page.',
+    text: 'Check a property and share the numbers.',
     links: AGENT_TOOLS.map(({ featureIndex, to }) => ({
       name: FEATURES[featureIndex][1],
       icon: FEATURES[featureIndex][0],
-      to: to ?? '/',
-      state: to ? undefined : { feature: featureIndex, keepScroll: true },
+      to,
     })),
   },
 ];

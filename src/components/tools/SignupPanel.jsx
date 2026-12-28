@@ -49,7 +49,7 @@ export function SignupPanel({ title, text, points, note, home = 'porch', photoRi
           {note && (
             <p className="mt-5 text-[15px] text-muted-foreground">
               {note}{' '}
-              <Link to="/#pricing" className="font-medium text-primary underline underline-offset-4">
+              <Link to="/pricing" className="font-medium text-primary underline underline-offset-4">
                 Compare plans
               </Link>
             </p>

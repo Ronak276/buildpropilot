@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 /** Same menu as the home page. Section links open the home page at that section. */
 const LINKS = [
   { label: 'Daily briefing', to: '/homeowners/daily-briefing' },
-  { label: 'Pricing', to: '/#pricing' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'FAQ', to: '/#faq' },
   { label: 'Contact', to: '/contact' },
 ];

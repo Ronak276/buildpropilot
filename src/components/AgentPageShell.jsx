@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { PlatformMenu } from './PlatformMenu';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { Footer } from './FaqAndFooter';
@@ -11,7 +12,6 @@ export function AgentPageShell({
   onOpenContact,
   onOpenSignup,
   onOpenDemo,
-  onJumpToFeature,
   onSubmitAddress,
   children,
 }) {
@@ -70,15 +70,7 @@ export function AgentPageShell({
             >
               Daily briefing
             </a>
-            <a
-              href="/#pricing"
-              onClick={(e) => {
-                e.preventDefault();
-                onBack();
-              }}
-            >
-              Pricing
-            </a>
+            <Link to="/pricing">Pricing</Link>
             <a
               href="/#faq"
               onClick={(e) => {
@@ -191,8 +183,6 @@ export function AgentPageShell({
       </main>
       <Footer
         onOpenDemo={onOpenDemo}
-        onOpenContact={onOpenContact}
-        onJumpToFeature={onJumpToFeature}
       />
     </div>
   );

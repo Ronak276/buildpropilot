@@ -115,10 +115,9 @@ export const SIGNUP = {
     'Business names compared for you',
     'A reminder before insurance ends',
   ],
-  note: 'Insurance tracking is part of the Brokerage plan.',
+  note: 'Not sure which plan you need?',
 };
 
-/** Plan prices: keep in step with src/components/PricingSection.jsx */
 export const FAQ = [
   {
     question: 'Does BuildProPilot recommend contractors?',
@@ -135,8 +134,8 @@ export const FAQ = [
       'Ask the contractor why. A business can have a legal name and a trade name. Get the answer in writing, and make sure the insurance covers the company on your contract.',
   },
   {
-    question: 'Which plan includes insurance tracking?',
+    question: 'Which plan do I need for insurance tracking?',
     answer:
-      'The Brokerage plan, which is $99 a month or $948 for a year. The $19 Homeowner plan and the Pro Agent plan do not include it.',
+      'Tell us how many contractors you work with, and we will point you to the right plan before you sign up. All prices are on the pricing page.',
   },
 ];

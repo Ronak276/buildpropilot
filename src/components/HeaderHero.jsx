@@ -45,7 +45,7 @@ export function HeaderHero({
         >
           <PlatformMenu compact={compactMenu} />
           <Link to="/homeowners/daily-briefing">Daily briefing</Link>
-          <a href="#pricing">Pricing</a>
+          <Link to="/pricing">Pricing</Link>
           <a href="#faq">FAQ</a>
           <a
             href="/contact"

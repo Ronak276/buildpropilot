@@ -111,15 +111,14 @@ export const SIGNUP = {
     'Decisions first, with their deadlines',
     'Every line comes from your own project records',
   ],
-  note: 'The daily briefing is part of the Pro Agent and Brokerage plans.',
+  note: 'Not sure which plan you need?',
 };
 
-/** Plan prices: keep in step with src/components/PricingSection.jsx */
 export const FAQ = [
   {
-    question: 'Which plan includes the daily briefing?',
+    question: 'Which plan do I need for the daily briefing?',
     answer:
-      'The Pro Agent plan, which is $49 a month or $468 for a year, and the Brokerage plan. The $19 Homeowner plan covers bids, budgets, permits and milestones, but not the daily briefing.',
+      'Tell us about your project, and we will point you to the right plan before you sign up. All prices are on the pricing page.',
   },
   {
     question: 'Does Pilot make decisions for me?',

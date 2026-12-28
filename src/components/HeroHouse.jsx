@@ -95,7 +95,8 @@ export function HeroHouse({ reducedMotion }) {
       aria-label="A modern house being built on a highlighted plot in a neighborhood"
       className="hero-house"
     >
-      <div className="hero-house-art">
+      {/* A new key restarts the scene: pausing shows the finished house, playing builds it again. */}
+      <div key={reducedMotion ? 'still' : 'moving'} className="hero-house-art">
         <img src={BASE} alt="" draggable={false} fetchPriority="high" className="absolute inset-0 size-full max-w-none" />
 
         {layer(LAYERS.shade, { opacity: 0 }, { opacity: 1 }, step(AT.ground, 3, { ease: 'linear' }))}

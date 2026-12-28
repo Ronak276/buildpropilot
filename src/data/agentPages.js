@@ -937,7 +937,7 @@ export const AGENT_FAQS = {
   'property-shortlist': [
     {
       q: 'How many properties can I track on a buyer’s shortlist?',
-      a: 'Pro Agent and Brokerage plans support unlimited properties per buyer shortlist, complete with asking price, remodel assumptions, and status tags.',
+      a: 'The Pro plan has no limit on deals. Each home on the shortlist keeps its asking price, remodel assumptions, and status tags. See the pricing page to compare plans.',
     },
     {
       q: 'Can I track open inspection questions per home?',
@@ -1021,7 +1021,7 @@ export const AGENT_FAQS = {
     },
     {
       q: 'Is my branding included on the report?',
-      a: 'Pro Agent and Brokerage accounts include your contact details and clean client presentation formatting.',
+      a: 'Yes, reports carry your contact details and clean client presentation formatting.',
     },
   ],
 };

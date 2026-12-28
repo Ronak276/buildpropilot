@@ -55,6 +55,10 @@ export const router = createBrowserRouter([
           Component: (await import('./layouts/ToolLayout')).ToolLayout,
         }),
         children: [
+          {
+            path: '/pricing',
+            lazy: async () => ({ Component: (await import('@/pages/PricingPage')).PricingPage }),
+          },
           toolPage(
             'project-roadmap',
             () => import('@/pages/homeowners/ProjectRoadmapPage'),

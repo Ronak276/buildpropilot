@@ -4404,62 +4404,18 @@ body:has(#fullBrief[open]) {
     max-width: 34em
 }
 
-.billingToggle {
+.pricingMore {
     display: inline-flex;
-    border: 1px solid #dfe4f2;
-    background: #f7f8ff;
-    padding: 4px;
-    gap: 4px
-}
-
-.billingToggle button {
-    padding: 10px 18px;
-    font-size: 14px;
-    color: #516083;
+    align-items: center;
     gap: 8px;
-    transform: none
+    padding: 6px 0;
+    font-weight: 600;
+    color: var(--blue)
 }
 
-.billingToggle button[aria-pressed=true] {
-    background: #fff;
-    color: var(--ink);
-    box-shadow: 0 2px 8px #14265312
-}
-
-.billingToggle span {
-    font-size: 11px;
-    font-weight: 650;
-    color: #166651;
-    background: #def6eb;
-    padding: 2px 7px
-}
-
-.pricingGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    align-items: stretch
-}
-
-.priceCard {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #dfe4f2;
-    background: #fff;
-    padding: 34px 30px;
-    transition: border-color .25s, box-shadow .25s
-}
-
-.priceCard:hover {
-    border-color: #b8c0f0;
-    box-shadow: 0 16px 40px #1a2c630d
-}
-
-.priceCard.featured {
-    background: var(--ink);
-    color: #fff;
-    border-color: var(--ink);
-    box-shadow: 0 22px 50px #0c193729
+.pricingMore:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px
 }
 
 .planTag {
@@ -4473,132 +4429,6 @@ body:has(#fullBrief[open]) {
     background: #eef0ff;
     padding: 4px 9px;
     margin-bottom: 16px
-}
-
-.priceCard.featured .planTag {
-    color: #fff;
-    background: var(--blue)
-}
-
-.priceCardTop h3 {
-    margin: 0 0 10px;
-    font-size: 28px;
-    letter-spacing: -.045em
-}
-
-.priceCardTop p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-    color: #516083
-}
-
-.priceCard.featured .priceCardTop p {
-    color: #b9c4e0
-}
-
-.priceAmount {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 26px 0;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #e6eaf4
-}
-
-.priceCard.featured .priceAmount {
-    border-color: #ffffff24
-}
-
-.priceAmount strong {
-    font-size: clamp(38px, 3.2vw, 52px);
-    font-weight: 620;
-    letter-spacing: -.06em;
-    line-height: 1
-}
-
-.priceAmount span {
-    font-size: 14px;
-    color: #586880;
-    display: flex;
-    flex-direction: column;
-    gap: 2px
-}
-
-.priceAmount em {
-    font-style: normal;
-    font-size: 12px;
-    color: #26ba87;
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    animation: none
-}
-
-.priceCard.featured .priceAmount span {
-    color: #9aa8cc
-}
-
-.priceFeatures {
-    list-style: none;
-    margin: 0 0 28px;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    flex: 1
-}
-
-.priceFeatures li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 15px;
-    line-height: 1.45;
-    color: #354466
-}
-
-.priceCard.featured .priceFeatures li {
-    color: #e4e9f7
-}
-
-.priceFeatures svg.lucide {
-    flex: none;
-    width: 17px;
-    height: 17px;
-    margin-top: 2px;
-    color: var(--blue)
-}
-
-.priceCard.featured .priceFeatures svg.lucide {
-    color: #6efaff
-}
-
-.priceCard .primary,
-.priceCard .planBtn {
-    width: 100%;
-    height: 50px;
-    font-size: 15px
-}
-
-.priceCard .planBtn {
-    background: #eef0ff;
-    color: var(--ink)
-}
-
-.priceCard .planBtn:hover {
-    background: #e1e5ff
-}
-
-@media (width<=980px) {
-    .pricingGrid {
-        grid-template-columns: 1fr
-    }
-}
-
-@media (width<=650px) {
-    .priceCard {
-        padding: 26px 20px
-    }
 }
 
 
@@ -4873,7 +4703,9 @@ body:has(#fullBrief[open]) {
     flex: 1
 }
 
-.adminForm h1 {
+.adminForm h1,
+.adminForm h3 {
+    letter-spacing: -.075em;
     font-size: 32px;
     margin: 10px 0 8px
 }
@@ -5051,12 +4883,14 @@ body:has(#fullBrief[open]) {
     margin: 3px 0 4px
 }
 
-/* Contact section below Pricing */
-.contactGrid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 5vw;
-    align-items: start
+/* Contact details and form (ContactPanel.jsx) */
+
+/* Home page: full-width band with the same background as /contact. */
+.contactBand {
+    margin-inline: calc(50% - 50vw);
+    padding: 0;
+    border: 0;
+    background: linear-gradient(115deg, #f6f9ff, #e9edff)
 }
 
 .contactInfo h2 {
@@ -5090,36 +4924,27 @@ body:has(#fullBrief[open]) {
     color: var(--ink)
 }
 
-.contactMeta span {
+.contactMeta span,
+.contactMeta a {
     color: #516083;
     text-align: right
 }
 
-.contactCard {
-    background: #fff;
-    border: 1px solid #dfe4f2;
-    padding: 34px 32px;
-    box-shadow: 0 16px 40px #1a2c6309
-}
-
-@media (width<=900px) {
-    .contactGrid {
-        grid-template-columns: 1fr;
-        gap: 32px
-    }
+.contactMeta a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px
 }
 
 @media (width<=650px) {
-    .contactCard {
-        padding: 24px 18px
-    }
 
     .contactMeta>div {
         flex-direction: column;
         gap: 4px
     }
 
-    .contactMeta span {
+    .contactMeta span,
+.contactMeta a {
         text-align: left
     }
 }
@@ -5220,15 +5045,6 @@ body:has(#fullBrief[open]) {
 }
 
 /* Pricing comparison table */
-.comparePlans {
-    margin-top: 52px
-}
-
-.comparePlans h3 {
-    margin: 0 0 20px;
-    font-size: clamp(22px, 2vw, 30px);
-    letter-spacing: -.045em
-}
 
 .compareTableWrap {
     border: 1px solid #dfe4f2;
