@@ -84,17 +84,6 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
             </a>
           </div>
           <div>
-            <b>WhatsApp</b>
-            <a
-              href="https://wa.me/14158004936?text=Hi%20BuildProPilot%2C%20I%20would%20like%20to%20learn%20more."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', { target: '+14158004936' })}
-            >
-              Chat on WhatsApp →
-            </a>
-          </div>
-          <div>
             <b>Built for</b>
             <span>Homeowners, real estate agents &amp; brokerages</span>
           </div>
