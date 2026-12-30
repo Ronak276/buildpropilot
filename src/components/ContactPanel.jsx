@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { saveContact } from '../data/adminStorage';
+import { trackEvent } from '../lib/analytics';
 import {
   MAX_MESSAGE_LENGTH,
   MAX_NAME_LENGTH,
@@ -39,6 +40,7 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
     try {
       await submitContact({ fullName: sender.name, email: sender.email, phone, message });
       saveContact({ ...sender, topic: message });
+      trackEvent('contact_form_submit', { source: window.location.pathname });
       setSubmitted(`Message received from ${sender.name}. We will reach out at ${sender.email}.`);
       setName('');
       setEmail('');
@@ -64,11 +66,32 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
         <div className="contactMeta">
           <div>
             <b>Email</b>
-            <span>hello@buildpropilot.com</span>
+            <a
+              href="mailto:hello@buildpropilot.com"
+              onClick={() => trackEvent('email_click', { target: 'hello@buildpropilot.com' })}
+            >
+              hello@buildpropilot.com
+            </a>
           </div>
           <div>
             <b>Phone</b>
-            <a href="tel:+14158004936">+1 415-800-4936</a>
+            <a
+              href="tel:+14158004936"
+              onClick={() => trackEvent('phone_click', { target: '+14158004936' })}
+            >
+              +1 415-800-4936
+            </a>
+          </div>
+          <div>
+            <b>WhatsApp</b>
+            <a
+              href="https://wa.me/14158004936?text=Hi%20BuildProPilot%2C%20I%20would%20like%20to%20learn%20more."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { target: '+14158004936' })}
+            >
+              Chat on WhatsApp →
+            </a>
           </div>
           <div>
             <b>Built for</b>
