@@ -41,6 +41,7 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
       await submitContact({ fullName: sender.name, email: sender.email, phone, message });
       saveContact({ ...sender, topic: message });
       trackEvent('contact_form_submit', { source: window.location.pathname });
+      trackEvent('generate_lead', { form: 'contact' });
       setSubmitted(`Message received from ${sender.name}. We will reach out at ${sender.email}.`);
       setName('');
       setEmail('');
@@ -67,10 +68,10 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
           <div>
             <b>Email</b>
             <a
-              href="mailto:hello@buildpropilot.com"
-              onClick={() => trackEvent('email_click', { target: 'hello@buildpropilot.com' })}
+              href="mailto:contact@buildpropilot.com"
+              onClick={() => trackEvent('email_click', { target: 'contact@buildpropilot.com' })}
             >
-              hello@buildpropilot.com
+              contact@buildpropilot.com
             </a>
           </div>
           <div>
@@ -119,7 +120,6 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
 
         <form
           className="adminForm"
-          autoComplete="off"
           noValidate
           onSubmit={handleSubmit}
         >
@@ -131,10 +131,10 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
             Full name <span className="reqStar">*</span>
             <input
               type="text"
-              name="contact_name"
+              name="name"
               required
               maxLength={MAX_NAME_LENGTH}
-              autoComplete="off"
+              autoComplete="name"
               placeholder="Enter your name"
               className={errors.fullName ? 'fieldInvalid' : undefined}
               aria-invalid={Boolean(errors.fullName)}
@@ -157,13 +157,9 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
             Email address <span className="reqStar">*</span>
             <input
               type="email"
-              name="contact_email"
+              name="email"
               required
-              readOnly
-              onFocus={(e) => {
-                e.currentTarget.readOnly = false;
-              }}
-              autoComplete="off"
+              autoComplete="email"
               placeholder="you@example.com"
               className={errors.email ? 'fieldInvalid' : undefined}
               aria-invalid={Boolean(errors.email)}
@@ -186,13 +182,9 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
             Phone (optional)
             <input
               type="tel"
-              name="contact_phone"
-              readOnly
-              onFocus={(e) => {
-                e.currentTarget.readOnly = false;
-              }}
-              autoComplete="off"
-              placeholder="+91 98765 43210"
+              name="tel"
+              autoComplete="tel"
+              placeholder="(415) 555-0123"
               className={errors.phone ? 'fieldInvalid' : undefined}
               aria-invalid={Boolean(errors.phone)}
               value={phone}
@@ -244,6 +236,9 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
           >
             {isSubmitting ? 'Sending...' : 'Send message →'}
           </button>
+          <p className="charCount" style={{ textAlign: 'center', marginTop: '10px', marginBottom: 0 }}>
+            We reply within 1 working day.
+          </p>
         </form>
       </div>
     </div>

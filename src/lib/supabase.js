@@ -13,7 +13,7 @@ const NAME_RE = /^[\p{L}\s.'-]+$/u;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS_RE = /^[+\d\s()-]+$/;
 export const MAX_NAME_LENGTH = 100;
-export const MAX_MESSAGE_LENGTH = 150;
+export const MAX_MESSAGE_LENGTH = 1000;
 
 /**
  * Validates contact form fields and returns a map of field errors, or null if valid.
@@ -128,6 +128,32 @@ export async function submitContact({ fullName, email, phone, message }) {
     email: email.trim(),
     phone: phone ? phone.trim() : null,
     message: message.trim(),
+  });
+
+  if (error) {
+    throw error;
+  }
+}
+
+/**
+ * Inserts a homepage feasibility lead into public.feasibility_leads.
+ */
+export async function submitFeasibilityLead({ fullName, email, address }) {
+  const name = String(fullName || '').trim();
+  const mail = String(email || '').trim();
+  const addr = String(address || '').trim();
+
+  if (name.length < 2) {
+    throw new Error('Please enter your full name (at least 2 characters).');
+  }
+  if (!EMAIL_RE.test(mail)) {
+    throw new Error('Please enter a valid email address (e.g. you@example.com).');
+  }
+
+  const { error } = await supabase.from('feasibility_leads').insert({
+    full_name: name,
+    email: mail,
+    address: addr,
   });
 
   if (error) {

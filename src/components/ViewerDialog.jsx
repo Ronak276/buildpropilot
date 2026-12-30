@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { saveContact, saveSignup } from '../data/adminStorage';
 import { FEATURES } from '../data/features';
+import { trackEvent } from '../lib/analytics';
+import { submitFeasibilityLead } from '../lib/supabase';
 
 const PROCESSING_STEPS = [
   'Locating the parcel',
@@ -20,6 +22,8 @@ export function ViewerDialog({
   const dialogRef = useRef(null);
   const skipBtnRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const [leadError, setLeadError] = useState(null);
 
   // Open/close native <dialog>
   useEffect(() => {
@@ -70,8 +74,9 @@ export function ViewerDialog({
     const email = String(formData.get('email') || '');
     const person = String(formData.get('person') || '');
     saveContact({ name: person, email, topic });
+    trackEvent('generate_lead', { form: 'demo' });
     window.location.href =
-      'mailto:hello@buildpropilot.com?subject=BuildProPilot%20demo&body=' +
+      'mailto:contact@buildpropilot.com?subject=BuildProPilot%20demo&body=' +
       encodeURIComponent(
         `I would like to schedule a demo covering ${topic}. Please contact me at ${email}.\n${person}`
       );
@@ -117,15 +122,31 @@ export function ViewerDialog({
       return (
         <form
           id="signup"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
+            setLeadError(null);
             const formData = new FormData(e.target);
-            saveSignup({
-              name: String(formData.get('name') || ''),
-              email: String(formData.get('email') || ''),
-              address: modalState.address,
-            });
-            onStartProcessing(modalState.address);
+            const fullName = String(formData.get('name') || '');
+            const email = String(formData.get('email') || '');
+            setLeadSubmitting(true);
+            try {
+              await submitFeasibilityLead({
+                fullName,
+                email,
+                address: modalState.address,
+              });
+              saveSignup({
+                name: fullName,
+                email,
+                address: modalState.address,
+              });
+              trackEvent('generate_lead', { form: 'feasibility' });
+              onStartProcessing(modalState.address);
+            } catch (err) {
+              setLeadError(err?.message || 'Could not send. Please try again.');
+            } finally {
+              setLeadSubmitting(false);
+            }
           }}
         >
           <img
@@ -133,7 +154,7 @@ export function ViewerDialog({
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot"
           />
-          <h3 id="signupTitle">Sign up to check feasibility</h3>
+          <h3 id="signupTitle">Get your feasibility report</h3>
           <div className="address">
             <strong>{modalState.address}</strong>
             <button
@@ -144,6 +165,11 @@ export function ViewerDialog({
               Edit
             </button>
           </div>
+          {leadError && (
+            <div className="adminError" role="alert">
+              {leadError}
+            </div>
+          )}
           <label>
             Full name
             <input
@@ -163,8 +189,10 @@ export function ViewerDialog({
               required
             />
           </label>
-          <button className="primary">Sign up →</button>
-          <p>Preview only. No account is created or personal details sent.</p>
+          <button className="primary" disabled={leadSubmitting}>
+            {leadSubmitting ? 'Sending...' : 'Get my report →'}
+          </button>
+          <p>We’ll open your sample report now and follow up within 1 working day.</p>
         </form>
       );
     }

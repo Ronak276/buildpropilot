@@ -420,7 +420,7 @@ export function AdminPage({
               <div className="contactMeta">
                 <div>
                   <b>Email</b>
-                  <span>hello@buildpropilot.com</span>
+                  <span>contact@buildpropilot.com</span>
                 </div>
                 <div>
                   <b>Phone</b>
