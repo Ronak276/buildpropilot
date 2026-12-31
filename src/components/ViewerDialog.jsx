@@ -104,6 +104,8 @@ export function ViewerDialog({
             className="pilotLogo"
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot"
+            width={325}
+            height={66}
           />
           <h3>Book a demo</h3>
           {demoSent ? (
@@ -178,6 +180,8 @@ export function ViewerDialog({
             className="pilotLogo"
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot"
+            width={325}
+            height={66}
           />
           <h3 id="signupTitle">Get your feasibility report</h3>
           <div className="address">

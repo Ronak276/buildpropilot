@@ -41,6 +41,8 @@ export function FeasibilityReport({
                   className="pilotLogo"
                   src="/buildpropilot-logo.svg"
                   alt="BuildProPilot"
+                  width={325}
+                  height={66}
                 />
               </a>
             </div>

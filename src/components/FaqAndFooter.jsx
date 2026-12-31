@@ -65,6 +65,8 @@ export function Footer({ onOpenDemo }) {
                 className="pilotLogo"
                 src="/buildpropilot-logo.svg"
                 alt="BuildProPilot"
+                width={325}
+                height={66}
               />
             </a>
           ) : (
@@ -73,6 +75,8 @@ export function Footer({ onOpenDemo }) {
                 className="pilotLogo"
                 src="/buildpropilot-logo.svg"
                 alt="BuildProPilot"
+                width={325}
+                height={66}
               />
             </Link>
           )}

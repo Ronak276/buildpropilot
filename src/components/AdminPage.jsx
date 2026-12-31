@@ -5,9 +5,9 @@ import { ContactPanel } from './ContactPanel';
 import { saveSignup } from '../data/adminStorage';
 import {
   MAX_NAME_LENGTH,
-  supabase,
   validateSignupFields,
 } from '../lib/supabase';
+import { supabase } from '../lib/supabaseClient';
 
 export function AdminPage({
   onBack,
@@ -215,6 +215,8 @@ export function AdminPage({
               className="pilotLogo"
               src="/buildpropilot-logo.svg"
               alt="BuildProPilot"
+              width={325}
+              height={66}
             />
             {isDashboard && <span className="adminBadge">Admin</span>}
           </a>

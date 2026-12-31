@@ -1,6 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
-import { SignupPopup } from '@/components/SignupPopup';
+
+const SignupPopup = lazy(() =>
+  import('@/components/SignupPopup').then((m) => ({ default: m.SignupPopup }))
+);
 
 /**
  * Wraps every page and manages scroll position:
@@ -13,6 +16,12 @@ export function RootLayout() {
   const positions = useRef(new Map());
   const currentKey = useRef(location.key);
   const firstRender = useRef(true);
+  const [mountPopup, setMountPopup] = useState(false);
+
+  useEffect(() => {
+    const id = setTimeout(() => setMountPopup(true), 4000);
+    return () => clearTimeout(id);
+  }, []);
 
   useLayoutEffect(() => {
     currentKey.current = location.key;
@@ -42,7 +51,11 @@ export function RootLayout() {
   return (
     <>
       <Outlet />
-      <SignupPopup />
+      {mountPopup && (
+        <Suspense fallback={null}>
+          <SignupPopup />
+        </Suspense>
+      )}
     </>
   );
 }

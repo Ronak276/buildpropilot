@@ -503,6 +503,8 @@ export function PlatformSection({
                       className="pilotLogo"
                       src="/buildpropilot-logo.svg"
                       alt="BuildProPilot"
+                      width={325}
+                      height={66}
                     />
                   </b>
                   <span>Maple Lane &nbsp; / &nbsp; Sample project</span>

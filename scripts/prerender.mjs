@@ -21,7 +21,7 @@ function installBrowserShims(pathname = '/') {
 
   if (!globalThis.window) {
     globalThis.window = {
-      location: { pathname, search: '', hash: '', href: `https://buildpropilot.com${pathname}` },
+      location: { pathname, search: '', hash: '', origin: 'https://buildpropilot.com', href: `https://buildpropilot.com${pathname}` },
       history: { state: null, pushState: noop, replaceState: noop },
       matchMedia: fakeMatchMedia,
       scrollTo: noop,

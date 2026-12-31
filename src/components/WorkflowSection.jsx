@@ -258,6 +258,8 @@ export function WorkflowSection({ reducedMotion }) {
                   className="pilotLogo"
                   src="/buildpropilot-logo.svg"
                   alt="BuildProPilot"
+                  width={325}
+                  height={66}
                 />
                 <button
                   data-view="1"

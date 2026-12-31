@@ -6,7 +6,7 @@ export function ToolFooter() {
     <footer className="bg-linear-120 from-[#f1f8ff] to-[#d6dbff]">
       <div className="tp-shell grid gap-10 pt-16 pb-14 md:grid-cols-[1fr_2fr]">
         <div>
-          <img src="/buildpropilot-logo.svg" alt="BuildProPilot" className="w-[187px]" />
+          <img src="/buildpropilot-logo.svg" alt="BuildProPilot" width={325} height={66} className="w-[187px] h-auto" />
           <p className="mt-4 max-w-xs text-[15px] text-muted-foreground">
             Property insights and renovation planning for homeowners and real estate agents.
           </p>

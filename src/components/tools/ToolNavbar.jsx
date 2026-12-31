@@ -29,6 +29,8 @@ export function ToolNavbar() {
           <img
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot home"
+            width={325}
+            height={66}
             className="h-7 w-auto"
           />
         </Link>

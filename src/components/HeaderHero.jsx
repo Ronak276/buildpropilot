@@ -36,7 +36,7 @@ export function HeaderHero({
 
       <nav>
         <a className="brand shrink-0" href="#top">
-          <img className="pilotLogo" src="/buildpropilot-logo.svg" alt="BuildProPilot" />
+          <img className="pilotLogo" src="/buildpropilot-logo.svg" alt="BuildProPilot" width={325} height={66} />
         </a>
         <div
           id="links"

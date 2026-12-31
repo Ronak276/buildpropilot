@@ -1,9 +1,4 @@
 import { createBrowserRouter } from 'react-router';
-import { AdminDashboardPage } from '@/pages/AdminDashboardPage';
-import { FormPage } from '@/pages/FormPage';
-import { HomePage } from '@/pages/HomePage';
-import { AboutPage, PrivacyPage, TermsPage } from '@/pages/LegalPages';
-import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RouteErrorPage } from '@/pages/RouteErrorPage';
 import { RootLayout } from './layouts/RootLayout';
 
@@ -36,15 +31,57 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     hydrateFallbackElement: <></>,
     children: [
-      { path: '/', element: <HomePage /> },
-      { path: '/contact', element: <FormPage key="contact" contactOnly /> },
-      { path: '/signup', element: <FormPage key="signup" signupOnly /> },
-      { path: '/about', element: <AboutPage /> },
-      { path: '/privacy', element: <PrivacyPage /> },
-      { path: '/terms', element: <TermsPage /> },
-      { path: '/admin', element: <AdminDashboardPage key="admin" section="signups" /> },
-      { path: '/admin/signups', element: <AdminDashboardPage key="admin-signups" section="signups" /> },
-      { path: '/admin/contacts', element: <AdminDashboardPage key="admin-contacts" section="contacts" /> },
+      {
+        path: '/',
+        lazy: async () => ({ Component: (await import('@/pages/HomePage')).HomePage }),
+      },
+      {
+        path: '/contact',
+        lazy: async () => {
+          const { FormPage } = await import('@/pages/FormPage');
+          return { Component: () => <FormPage key="contact" contactOnly /> };
+        },
+      },
+      {
+        path: '/signup',
+        lazy: async () => {
+          const { FormPage } = await import('@/pages/FormPage');
+          return { Component: () => <FormPage key="signup" signupOnly /> };
+        },
+      },
+      {
+        path: '/about',
+        lazy: async () => ({ Component: (await import('@/pages/LegalPages')).AboutPage }),
+      },
+      {
+        path: '/privacy',
+        lazy: async () => ({ Component: (await import('@/pages/LegalPages')).PrivacyPage }),
+      },
+      {
+        path: '/terms',
+        lazy: async () => ({ Component: (await import('@/pages/LegalPages')).TermsPage }),
+      },
+      {
+        path: '/admin',
+        lazy: async () => {
+          const { AdminDashboardPage } = await import('@/pages/AdminDashboardPage');
+          return { Component: () => <AdminDashboardPage key="admin" section="signups" /> };
+        },
+      },
+      {
+        path: '/admin/signups',
+        lazy: async () => {
+          const { AdminDashboardPage } = await import('@/pages/AdminDashboardPage');
+          return { Component: () => <AdminDashboardPage key="admin-signups" section="signups" /> };
+        },
+      },
+      {
+        path: '/admin/contacts',
+        lazy: async () => {
+          const { AdminDashboardPage } = await import('@/pages/AdminDashboardPage');
+          return { Component: () => <AdminDashboardPage key="admin-contacts" section="contacts" /> };
+        },
+      },
       agentPage('address-and-zoning'),
       agentPage('build-options'),
       agentPage('property-feasibility'),
@@ -110,7 +147,10 @@ export const router = createBrowserRouter([
           ),
         ],
       },
-      { path: '*', element: <NotFoundPage /> },
+      {
+        path: '*',
+        lazy: async () => ({ Component: (await import('@/pages/NotFoundPage')).NotFoundPage }),
+      },
     ],
   },
 ]);

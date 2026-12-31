@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router';
 import { AdminContactsPage } from '@/components/AdminContactsPage';
 import { AdminLoginPage } from '@/components/AdminLoginPage';
 import { AdminSignupsPage } from '@/components/AdminSignupsPage';
-import { isAdminUser, supabase } from '@/lib/supabase';
+import { isAdminUser } from '@/lib/supabase';
+import { supabase } from '@/lib/supabaseClient';
 
 const IDLE_TIMEOUT_MS = 15 * 60 * 1000;
 

@@ -1,17 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { CompareBudgetDocsSection } from '../components/CompareBudgetDocsSection';
 import { ComparisonSection } from '../components/ComparisonSection';
 import { ContactSection } from '../components/ContactSection';
 import { FaqSection, Footer } from '../components/FaqAndFooter';
-import { FeasibilityReport } from '../components/FeasibilityReport';
 import { HeaderHero } from '../components/HeaderHero';
-import { OverviewVideo } from '../components/OverviewVideo';
 import { PlatformSection } from '../components/PlatformSection';
 import { PricingSection } from '../components/PricingSection';
 import { VideoSection } from '../components/VideoSection';
-import { ViewerDialog } from '../components/ViewerDialog';
 import { WorkflowSection } from '../components/WorkflowSection';
+
+const FeasibilityReport = lazy(() =>
+  import('../components/FeasibilityReport').then((m) => ({ default: m.FeasibilityReport }))
+);
+const OverviewVideo = lazy(() =>
+  import('../components/OverviewVideo').then((m) => ({ default: m.OverviewVideo }))
+);
+const ViewerDialog = lazy(() =>
+  import('../components/ViewerDialog').then((m) => ({ default: m.ViewerDialog }))
+);
 
 const DEFAULT_TITLE = 'BuildProPilot — AI for homeowners and real estate agents';
 
@@ -192,28 +199,36 @@ export function HomePage() {
         onOpenDemo={() => setModalState({ type: 'demo' })}
       />
 
-      <ViewerDialog
-        modalState={modalState}
-        reducedMotion={reducedMotion}
-        onClose={() => setModalState(null)}
-        onEditAddress={() => {
-          setModalState(null);
-          parcelInputRef.current?.focus();
-        }}
-        onStartProcessing={(address) =>
-          setModalState({ type: 'processing', address })
-        }
-        onFinishProcessing={handleFinishProcessing}
-      />
+      <Suspense fallback={null}>
+        {modalState && (
+          <ViewerDialog
+            modalState={modalState}
+            reducedMotion={reducedMotion}
+            onClose={() => setModalState(null)}
+            onEditAddress={() => {
+              setModalState(null);
+              parcelInputRef.current?.focus();
+            }}
+            onStartProcessing={(address) =>
+              setModalState({ type: 'processing', address })
+            }
+            onFinishProcessing={handleFinishProcessing}
+          />
+        )}
 
-      <OverviewVideo open={videoOpen} onClose={() => setVideoOpen(false)} />
+        {videoOpen && (
+          <OverviewVideo open={videoOpen} onClose={() => setVideoOpen(false)} />
+        )}
 
-      <FeasibilityReport
-        address={reportState.address}
-        option={reportState.option}
-        onSelectOption={handleSelectReportOption}
-        onNewSearch={handleNewSearch}
-      />
+        {reportState.address && (
+          <FeasibilityReport
+            address={reportState.address}
+            option={reportState.option}
+            onSelectOption={handleSelectReportOption}
+            onNewSearch={handleNewSearch}
+          />
+        )}
+      </Suspense>
     </>
   );
 }

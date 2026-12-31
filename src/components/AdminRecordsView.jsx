@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '../lib/supabaseClient';
 
 /**
  * Shared admin dashboard view for listing Supabase records with search, refresh, and navigation.
@@ -87,6 +87,8 @@ export function AdminRecordsView({
             className="pilotLogo"
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot"
+            width={325}
+            height={66}
           />
           <span className="adminBadge">Admin</span>
         </a>

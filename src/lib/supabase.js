@@ -1,13 +1,3 @@
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY).');
-}
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 const NAME_RE = /^[\p{L}\s.'-]+$/u;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -123,6 +113,7 @@ export async function submitContact({ fullName, email, phone, message }) {
     throw new Error(firstError);
   }
 
+  const { supabase } = await import('./supabaseClient');
   const { error } = await supabase.from('contacts').insert({
     full_name: fullName.trim(),
     email: email.trim(),
@@ -150,6 +141,7 @@ export async function submitFeasibilityLead({ fullName, email, address }) {
     throw new Error('Please enter a valid email address (e.g. you@example.com).');
   }
 
+  const { supabase } = await import('./supabaseClient');
   const { error } = await supabase.from('feasibility_leads').insert({
     full_name: name,
     email: mail,

@@ -1,6 +1,7 @@
 import { Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { isAdminUser, supabase, validateLoginFields } from '../lib/supabase';
+import { isAdminUser, validateLoginFields } from '../lib/supabase';
+import { supabase } from '../lib/supabaseClient';
 
 /**
  * Admin login page backed by Supabase Auth.
@@ -76,6 +77,8 @@ export function AdminLoginPage({ onBack, onLoginSuccess, initialNotice = null })
             className="pilotLogo"
             src="/buildpropilot-logo.svg"
             alt="BuildProPilot"
+            width={325}
+            height={66}
           />
           <span className="adminBadge">Admin</span>
         </a>
