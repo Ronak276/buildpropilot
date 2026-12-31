@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { SOCIAL_LINKS } from '../config/socials';
 import { saveContact } from '../data/adminStorage';
 import { trackEvent } from '../lib/analytics';
 import { sendFormNotification } from '../lib/formsApi';
@@ -98,6 +99,22 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
           <div>
             <b>Built for</b>
             <span>Homeowners, real estate agents &amp; brokerages</span>
+          </div>
+          <div>
+            <b>Follow us</b>
+            <div className="socialLinks">
+              {SOCIAL_LINKS.map(({ name, href, icon: SocialIcon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <SocialIcon size={16} strokeWidth={1.9} aria-hidden="true" />
+                  <span>{name}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

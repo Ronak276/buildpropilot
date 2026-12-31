@@ -850,6 +850,19 @@ footer {
     font-size: 16px
 }
 
+.socialLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 4px
+}
+
+.socialLinks a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px
+}
+
 .directory h4 {
     margin: 6px 0 10px;
     font-size: 15px

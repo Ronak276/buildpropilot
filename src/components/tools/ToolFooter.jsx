@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { getToolPagePath, HOMEOWNER_TOOLS } from '@/config/homeownerTools';
+import { SOCIAL_LINKS } from '@/config/socials';
 
 export function ToolFooter() {
   return (
@@ -10,6 +11,20 @@ export function ToolFooter() {
           <p className="mt-4 max-w-xs text-[15px] text-muted-foreground">
             Property insights and renovation planning for homeowners and real estate agents.
           </p>
+          <div className="mt-4 flex flex-wrap gap-4 text-[14px] font-medium">
+            {SOCIAL_LINKS.map(({ name, href, icon: SocialIcon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-foreground/80 underline-offset-4 hover:text-primary hover:underline"
+              >
+                <SocialIcon size={16} strokeWidth={1.9} aria-hidden="true" />
+                <span>{name}</span>
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <h2 className="font-semibold">For homeowners</h2>

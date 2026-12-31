@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router';
 import { PLATFORM_MENU } from '../config/platformMenu';
+import { SOCIAL_LINKS } from '../config/socials';
 import { FAQ_ITEMS } from '../data/budgetAndDocs';
 import { Icon } from './Icon';
 
@@ -84,6 +85,19 @@ export function Footer({ onOpenDemo }) {
             Property insights and renovation planning for homeowners and real estate
             agents.
           </p>
+          <div className="socialLinks" aria-label="Social media">
+            {SOCIAL_LINKS.map(({ name, href, icon: SocialIcon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SocialIcon size={16} strokeWidth={1.9} aria-hidden="true" />
+                <span>{name}</span>
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <h4>Platform</h4>
