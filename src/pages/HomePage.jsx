@@ -9,7 +9,6 @@ import { HeaderHero } from '../components/HeaderHero';
 import { OverviewVideo } from '../components/OverviewVideo';
 import { PlatformSection } from '../components/PlatformSection';
 import { PricingSection } from '../components/PricingSection';
-import { ReviewsSection } from '../components/ReviewsSection';
 import { VideoSection } from '../components/VideoSection';
 import { ViewerDialog } from '../components/ViewerDialog';
 import { WorkflowSection } from '../components/WorkflowSection';
@@ -184,7 +183,6 @@ export function HomePage() {
         <WorkflowSection reducedMotion={reducedMotion} />
         <ComparisonSection />
         <CompareBudgetDocsSection />
-        <ReviewsSection />
         <PricingSection />
         <FaqSection />
         <ContactSection />

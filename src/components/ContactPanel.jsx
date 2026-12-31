@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { saveContact } from '../data/adminStorage';
 import { trackEvent } from '../lib/analytics';
 import { sendFormNotification } from '../lib/formsApi';
@@ -237,7 +238,7 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
             {isSubmitting ? 'Sending...' : 'Send message →'}
           </button>
           <p className="charCount" style={{ textAlign: 'center', marginTop: '10px', marginBottom: 0 }}>
-            We reply within 1 working day.
+            We reply within 1 working day. · <Link to="/privacy">Privacy Policy</Link>
           </p>
         </form>
       </div>

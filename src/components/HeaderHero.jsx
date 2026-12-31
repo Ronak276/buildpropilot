@@ -101,7 +101,7 @@ export function HeaderHero({
           <br />
           <em>possible.</em>
         </h1>
-        <p>Check zoning, buildable space and renovation costs for any address.</p>
+        <p>Model what you could build, estimate renovation costs, and request a feasibility report.</p>
         <form className="lookup" onSubmit={handleSubmit}>
           <Icon name="ScanLine" />
           <input
@@ -109,7 +109,7 @@ export function HeaderHero({
             id="parcel"
             type="text"
             aria-label="Property address"
-            placeholder="Property address"
+            placeholder="Enter property address"
             autoComplete="off"
             maxLength={250}
             required
@@ -118,7 +118,7 @@ export function HeaderHero({
             onChange={(e) => setAddress(e.target.value)}
           />
           <button className="primary" id="analyze">
-            Check feasibility <Icon name="ArrowRight" />
+            Get sample report <Icon name="ArrowRight" />
           </button>
         </form>
       </div>

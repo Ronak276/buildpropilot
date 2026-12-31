@@ -89,6 +89,7 @@ export function Footer({ onOpenDemo }) {
           <Link to="/agents/renovation-estimates">Renovation calculator</Link>
           <Link to="/pricing">Pricing</Link>
           {renderSectionLink('#faq', 'FAQ')}
+          <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/signup">Create your account</Link>
         </div>
@@ -103,7 +104,11 @@ export function Footer({ onOpenDemo }) {
       </div>
 
       <div className="legal">
-        <span>© 2026 BuildProPilot. All rights reserved.</span>
+        <span>
+          © 2026 BuildProPilot. All rights reserved. &nbsp;·&nbsp;{' '}
+          <Link to="/privacy">Privacy Policy</Link> &nbsp;·&nbsp;{' '}
+          <Link to="/terms">Terms</Link>
+        </span>
         <a
           href="#top"
           onClick={(e) => {

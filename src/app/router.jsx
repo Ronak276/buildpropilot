@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 import { AdminDashboardPage } from '@/pages/AdminDashboardPage';
 import { FormPage } from '@/pages/FormPage';
 import { HomePage } from '@/pages/HomePage';
+import { AboutPage, PrivacyPage, TermsPage } from '@/pages/LegalPages';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RouteErrorPage } from '@/pages/RouteErrorPage';
 import { RootLayout } from './layouts/RootLayout';
@@ -38,6 +39,9 @@ export const router = createBrowserRouter([
       { path: '/', element: <HomePage /> },
       { path: '/contact', element: <FormPage key="contact" contactOnly /> },
       { path: '/signup', element: <FormPage key="signup" signupOnly /> },
+      { path: '/about', element: <AboutPage /> },
+      { path: '/privacy', element: <PrivacyPage /> },
+      { path: '/terms', element: <TermsPage /> },
       { path: '/admin', element: <AdminDashboardPage key="admin" section="signups" /> },
       { path: '/admin/signups', element: <AdminDashboardPage key="admin-signups" section="signups" /> },
       { path: '/admin/contacts', element: <AdminDashboardPage key="admin-contacts" section="contacts" /> },

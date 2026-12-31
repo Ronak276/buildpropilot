@@ -98,6 +98,24 @@ const ROUTES = [
       'Create a free BuildProPilot account to save property feasibility reports, renovation budgets, and buyer shortlists.',
   },
   {
+    path: '/about',
+    title: 'About BuildProPilot | BuildProPilot',
+    description:
+      'Learn about BuildProPilot, built for real estate agents, homeowners, and renovation teams.',
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy | BuildProPilot',
+    description:
+      'Read how BuildProPilot collects, uses, and protects your contact and property enquiry details.',
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Service | BuildProPilot',
+    description:
+      'Read the BuildProPilot Terms of Service and planning-estimate disclosures.',
+  },
+  {
     path: '/homeowners/project-roadmap',
     title: 'Project roadmap — Homeowners | BuildProPilot',
     description: 'Plan your home remodel milestones, permits, and inspections in one timeline with BuildProPilot.',

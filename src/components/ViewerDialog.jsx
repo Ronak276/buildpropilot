@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { saveContact, saveSignup } from '../data/adminStorage';
 import { FEATURES } from '../data/features';
 import { trackEvent } from '../lib/analytics';
@@ -216,7 +217,10 @@ export function ViewerDialog({
           <button className="primary" disabled={leadSubmitting}>
             {leadSubmitting ? 'Sending...' : 'Get my report →'}
           </button>
-          <p>We’ll open your sample report now and follow up within 1 working day.</p>
+          <p>
+            We’ll open your sample report now and follow up within 1 working day.{' '}
+            <Link to="/privacy" onClick={onClose}>Privacy Policy</Link>
+          </p>
         </form>
       );
     }
