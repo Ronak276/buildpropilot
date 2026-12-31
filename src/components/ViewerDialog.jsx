@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { saveContact, saveSignup } from '../data/adminStorage';
 import { FEATURES } from '../data/features';
 import { trackEvent } from '../lib/analytics';
+import { sendFormNotification } from '../lib/formsApi';
 import { submitFeasibilityLead } from '../lib/supabase';
 
 const PROCESSING_STEPS = [
@@ -24,6 +25,8 @@ export function ViewerDialog({
   const [progress, setProgress] = useState(0);
   const [leadSubmitting, setLeadSubmitting] = useState(false);
   const [leadError, setLeadError] = useState(null);
+  const [demoSubmitting, setDemoSubmitting] = useState(false);
+  const [demoSent, setDemoSent] = useState(false);
 
   // Open/close native <dialog>
   useEffect(() => {
@@ -33,6 +36,8 @@ export function ViewerDialog({
     if (modalState) {
       if (!dlg.open) dlg.showModal();
       dlg.scrollTop = 0;
+      setDemoSent(false);
+      setLeadError(null);
     } else if (dlg.open) {
       dlg.close();
     }
@@ -67,19 +72,25 @@ export function ViewerDialog({
     };
   }, [modalState, reducedMotion, onFinishProcessing]);
 
-  const handleDemoSubmit = (e) => {
+  const handleDemoSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const topic = String(formData.get('topic') || '');
     const email = String(formData.get('email') || '');
     const person = String(formData.get('person') || '');
-    saveContact({ name: person, email, topic });
-    trackEvent('generate_lead', { form: 'demo' });
-    window.location.href =
-      'mailto:contact@buildpropilot.com?subject=BuildProPilot%20demo&body=' +
-      encodeURIComponent(
-        `I would like to schedule a demo covering ${topic}. Please contact me at ${email}.\n${person}`
-      );
+    setDemoSubmitting(true);
+    try {
+      await sendFormNotification({
+        name: person,
+        email,
+        message: `Demo request: ${topic}`,
+      }).catch((err) => console.warn('Demo notification failed:', err));
+      saveContact({ name: person, email, topic: `Demo: ${topic}` });
+      trackEvent('generate_lead', { form: 'demo' });
+      setDemoSent(true);
+    } finally {
+      setDemoSubmitting(false);
+    }
   };
 
   const renderContent = () => {
@@ -94,26 +105,34 @@ export function ViewerDialog({
             alt="BuildProPilot"
           />
           <h3>Book a demo</h3>
-          <form onSubmit={handleDemoSubmit}>
-            <label>
-              Your name
-              <input name="person" required maxLength={80} />
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" required />
-            </label>
-            <label>
-              What would you like to explore?
-              <select name="topic">
-                {FEATURES.map((f) => (
-                  <option key={f[1]}>{f[1]}</option>
-                ))}
-              </select>
-            </label>
-            <button className="primary">Create email draft ↗</button>
-            <p>Send the draft from your email app to request a time.</p>
-          </form>
+          {demoSent ? (
+            <div className="adminNotice" role="status">
+              Demo request received! We’ll reply within 1 working day.
+            </div>
+          ) : (
+            <form onSubmit={handleDemoSubmit}>
+              <label>
+                Your name
+                <input name="person" autoComplete="name" required maxLength={80} />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" autoComplete="email" required />
+              </label>
+              <label>
+                What would you like to explore?
+                <select name="topic">
+                  {FEATURES.map((f) => (
+                    <option key={f[1]}>{f[1]}</option>
+                  ))}
+                </select>
+              </label>
+              <button className="primary" disabled={demoSubmitting}>
+                {demoSubmitting ? 'Sending...' : 'Request a demo →'}
+              </button>
+              <p>We reply within 1 working day.</p>
+            </form>
+          )}
         </>
       );
     }
@@ -135,6 +154,11 @@ export function ViewerDialog({
                 email,
                 address: modalState.address,
               });
+              await sendFormNotification({
+                name: fullName,
+                email,
+                message: `Feasibility report request for: ${modalState.address}`,
+              }).catch((err) => console.warn('Feasibility notification failed:', err));
               saveSignup({
                 name: fullName,
                 email,

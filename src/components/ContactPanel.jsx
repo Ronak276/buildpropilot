@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { saveContact } from '../data/adminStorage';
 import { trackEvent } from '../lib/analytics';
+import { sendFormNotification } from '../lib/formsApi';
 import {
   MAX_MESSAGE_LENGTH,
   MAX_NAME_LENGTH,
@@ -37,8 +38,18 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
     setIsSubmitting(true);
 
     const sender = { name: name.trim(), email: email.trim() };
+    const cleanPhone = phone.trim();
+    const fullMessage = cleanPhone
+      ? `${message.trim()}\n\nPhone: ${cleanPhone}`
+      : message.trim();
+
     try {
       await submitContact({ fullName: sender.name, email: sender.email, phone, message });
+      await sendFormNotification({
+        name: sender.name,
+        email: sender.email,
+        message: fullMessage,
+      }).catch((err) => console.warn('Form notification failed:', err));
       saveContact({ ...sender, topic: message });
       trackEvent('contact_form_submit', { source: window.location.pathname });
       trackEvent('generate_lead', { form: 'contact' });
