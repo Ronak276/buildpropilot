@@ -97,9 +97,7 @@ export function HeaderHero({
           <Icon name="Sparkles" /> AI for homeowners &amp; real estate agents
         </small>
         <h1>
-          See what&rsquo;s
-          <br />
-          <em>possible.</em>
+          Check zoning, buildable space and <em>renovation costs</em> for any address
         </h1>
         <p>Model what you could build, estimate renovation costs, and request a feasibility report.</p>
         <form className="lookup" onSubmit={handleSubmit}>

@@ -3,7 +3,7 @@ import { PRICE_QUESTION } from '@/config/homeownerTools';
 
 export const HERO = {
   label: 'Payment schedule for homeowners',
-  title: ['Pay when the', 'work is done.'],
+  title: ['Contractor payment schedule', 'tied to finished work'],
   text: 'Link every payment to a milestone, so you know what is due, why it is due, and what is left.',
 };
 

@@ -3,7 +3,7 @@ import { PRICE_QUESTION } from '@/config/homeownerTools';
 
 export const HERO = {
   label: 'Bid comparison for homeowners',
-  title: ['Compare bids', 'line by line.'],
+  title: ['Compare contractor bids', 'line by line'],
   text: 'The lowest price is not always the cheapest bid. See what each contractor included and what they left out.',
 };
 

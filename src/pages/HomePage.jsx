@@ -20,7 +20,7 @@ const ViewerDialog = lazy(() =>
   import('../components/ViewerDialog').then((m) => ({ default: m.ViewerDialog }))
 );
 
-const DEFAULT_TITLE = 'BuildProPilot — AI for homeowners and real estate agents';
+const DEFAULT_TITLE = 'Zoning, ADU & Renovation Cost Checks | BuildProPilot';
 
 function getReport({ hash, search }) {
   const params = new URLSearchParams(search);

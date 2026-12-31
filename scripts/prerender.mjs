@@ -81,9 +81,15 @@ function installBrowserShims(pathname = '/') {
 const ROUTES = [
   {
     path: '/',
-    title: 'BuildProPilot — AI for homeowners and real estate agents',
+    title: 'Zoning, ADU & Renovation Cost Checks | BuildProPilot',
     description:
-      'Check zoning, buildable space, ADU options, inspection risks, and renovation costs for any address. Built by BuildProPilot for homeowners and real estate agents.',
+      'Check zoning, buildable space, ADU options, inspection risks, and renovation costs for any address. Built by BuildProPilot for homeowners and agents.',
+  },
+  {
+    path: '/pricing',
+    title: 'Pricing | BuildProPilot',
+    description:
+      'Compare BuildProPilot plans for homeowners, solo builders, developers and larger teams.',
   },
   {
     path: '/contact',
@@ -122,7 +128,7 @@ const ROUTES = [
   },
   {
     path: '/homeowners/bid-comparison',
-    title: 'Bid comparison — Homeowners | BuildProPilot',
+    title: 'Compare Contractor Bids Line by Line | BuildProPilot',
     description: 'Compare contractor quotes line by line and catch hidden exclusions with BuildProPilot.',
   },
   {
@@ -162,17 +168,17 @@ const ROUTES = [
   },
   {
     path: '/agents/address-and-zoning',
-    title: 'Address & zoning — Real estate agents | BuildProPilot',
+    title: 'Zoning & Setback Check by Address | BuildProPilot',
     description: 'Check parcel size, setbacks, lot coverage, and easements for any address before your buyer commits.',
   },
   {
     path: '/agents/build-options',
-    title: 'Build options — Real estate agents | BuildProPilot',
+    title: 'ADU vs Addition vs Garage Conversion Cost | BuildProPilot',
     description: 'Compare an attached home addition, detached backyard ADU, and garage conversion side by side.',
   },
   {
     path: '/agents/property-feasibility',
-    title: 'Property feasibility — Real estate agents | BuildProPilot',
+    title: 'Property Feasibility & ARV Analysis | BuildProPilot',
     description: 'Test asking price and remodel costs against modeled after-repair value before writing an offer.',
   },
   {
@@ -211,9 +217,85 @@ function escapeAttr(str) {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
 
-function applyRouteMeta(template, route, bodyHtml) {
-  const url = `https://buildpropilot.com${route.path}`;
-  return template
+const PLAN_OFFERS = [
+  { '@type': 'Offer', name: 'Homeowner', price: '49.99', priceCurrency: 'USD', url: 'https://buildpropilot.com/pricing/' },
+  { '@type': 'Offer', name: 'Lite', price: '149', priceCurrency: 'USD', url: 'https://buildpropilot.com/pricing/' },
+  { '@type': 'Offer', name: 'Pro', price: '499', priceCurrency: 'USD', url: 'https://buildpropilot.com/pricing/' },
+  { '@type': 'Offer', name: 'Enterprise', price: '1000', priceCurrency: 'USD', url: 'https://buildpropilot.com/pricing/' },
+];
+
+function buildJsonLd(route, url) {
+  const softwareApp = {
+    '@type': 'SoftwareApplication',
+    name: 'BuildProPilot',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: 'https://buildpropilot.com',
+    description:
+      'AI platform for homeowners and real estate agents to check zoning, buildable space, renovation costs, contractor bids, and inspection risks.',
+    offers: PLAN_OFFERS,
+  };
+
+  if (route.path === '/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          name: 'BuildProPilot',
+          url: 'https://buildpropilot.com',
+          logo: 'https://buildpropilot.com/buildpropilot-logo.png',
+          email: 'contact@buildpropilot.com',
+          sameAs: [
+            'https://www.instagram.com/buildpropilot/',
+            'https://www.linkedin.com/company/buildpropilot',
+            'https://www.facebook.com/profile.php?id=61598207853963',
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          name: 'BuildProPilot',
+          url: 'https://buildpropilot.com',
+        },
+        softwareApp,
+      ],
+    };
+  }
+
+  if (route.path === '/pricing') {
+    return {
+      '@context': 'https://schema.org',
+      ...softwareApp,
+      url,
+    };
+  }
+
+  const label = route.title.split('|')[0].trim();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: label,
+        url,
+        description: route.description,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://buildpropilot.com/' },
+          { '@type': 'ListItem', position: 2, name: label, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+function applyRouteMeta(template, route, bodyHtml, { noindex = false } = {}) {
+  const canonicalPath = route.path === '/' ? '/' : `${route.path}/`;
+  const url = `https://buildpropilot.com${canonicalPath}`;
+  const jsonLd = JSON.stringify(buildJsonLd(route, url), null, 2);
+  let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(route.title)}</title>`)
     .replace(
       /<meta name="description" content="[^"]*"\s*\/>/,
@@ -235,7 +317,16 @@ function applyRouteMeta(template, route, bodyHtml) {
       /<meta property="og:description" content="[^"]*"\s*\/>/,
       `<meta property="og:description" content="${escapeAttr(route.description)}" />`
     )
+    .replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json">\n${jsonLd}\n  </script>`
+    )
     .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+
+  if (noindex) {
+    html = html.replace('</head>', '  <meta name="robots" content="noindex" />\n</head>');
+  }
+  return html;
 }
 
 async function run() {
@@ -284,7 +375,22 @@ async function run() {
       await fs.writeFile(outPath, finalHtml, 'utf8');
     }
 
-    console.log(`[prerender] Pre-rendered ${renderedCount}/${ROUTES.length} routes into dist/`);
+    // Generate real 404.html for Cloudflare Pages (disables SPA fallback for unknown URLs)
+    const notFoundRoute = {
+      path: '/404',
+      title: 'Page not found | BuildProPilot',
+      description: 'The requested page could not be found on BuildProPilot.',
+    };
+    let notFoundHtml = '';
+    try {
+      notFoundHtml = await renderRoute('/404');
+    } catch (err) {
+      console.warn(`[prerender] Fallback shell for 404.html: ${err.message}`);
+    }
+    const final404 = applyRouteMeta(template, notFoundRoute, notFoundHtml, { noindex: true });
+    await fs.writeFile(path.join(distDir, '404.html'), final404, 'utf8');
+
+    console.log(`[prerender] Pre-rendered ${renderedCount}/${ROUTES.length} routes + 404.html into dist/`);
   } finally {
     await fs.rm(ssrDir, { recursive: true, force: true });
   }

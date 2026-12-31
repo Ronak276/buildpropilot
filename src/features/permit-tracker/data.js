@@ -3,7 +3,7 @@ import { PRICE_QUESTION } from '@/config/homeownerTools';
 
 export const HERO = {
   label: 'Permit tracker for homeowners',
-  title: ['Your permit,', 'step by step.'],
+  title: ['Track your building permit,', 'step by step'],
   text: 'See where the application is, who has the next move, and when it is safe to book the work.',
 };
 

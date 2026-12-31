@@ -16,6 +16,8 @@ import {
  * so both always look and work the same. `formTitle` is the heading tag above the form.
  */
 export function ContactPanel({ formTitle: Title = 'h3' }) {
+  const IntroTitle = Title === 'h1' ? 'h1' : 'h2';
+  const FormTitle = Title === 'h1' ? 'h2' : Title;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -71,7 +73,7 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
     <div className="authSplitGrid">
       <div className="contactInfo">
         <small>Get in touch</small>
-        <h2>Let&rsquo;s talk about your project.</h2>
+        <IntroTitle>Let&rsquo;s talk about your project.</IntroTitle>
         <p>
           Have a question about pricing, team plans, or a property report? Send us a message and
           we&rsquo;ll get back to you.
@@ -142,7 +144,7 @@ export function ContactPanel({ formTitle: Title = 'h3' }) {
           onSubmit={handleSubmit}
         >
           <small>Get in touch</small>
-          <Title>Contact us</Title>
+          <FormTitle>Contact us</FormTitle>
           <p>Have a question about pricing, teams, or a property? Send us a message.</p>
 
           <label>

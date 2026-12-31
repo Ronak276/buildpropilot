@@ -32,7 +32,7 @@ export function AddressZoningPage({ onOpenSignup, onOpenDemo, onSubmitAddress })
             <Icon name="ScanLine" /> Real estate agents &nbsp;·&nbsp; 01 / 09
           </small>
           <h1>
-            Check the lot before an <em>offer.</em>
+            Check zoning and setbacks by <em>address</em>
           </h1>
           <p>
             Organize zoning, lot coverage, setbacks, and recorded constraints to help

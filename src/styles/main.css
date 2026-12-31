@@ -863,9 +863,12 @@ footer {
     gap: 6px
 }
 
-.directory h4 {
+.directory h4,
+.directory .footerHeading {
     margin: 6px 0 10px;
-    font-size: 15px
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink)
 }
 
 .directory a:not(.brand),
@@ -913,7 +916,8 @@ footer {
         display: grid
     }
 
-    .directory h4 {
+    .directory h4,
+    .directory .footerHeading {
         grid-column: 1/-1
     }
 

@@ -100,7 +100,7 @@ export function Footer({ onOpenDemo }) {
           </div>
         </div>
         <div>
-          <h4>Platform</h4>
+          <p className="footerHeading">Platform</p>
           {renderSectionLink('#platform', 'Overview')}
           <Link to="/homeowners/daily-briefing">Daily briefing</Link>
           {renderSectionLink('#documents', 'Document review')}
@@ -112,11 +112,11 @@ export function Footer({ onOpenDemo }) {
           <Link to="/signup">Create your account</Link>
         </div>
         <div id="planning">
-          <h4>{AGENTS.title}</h4>
+          <p className="footerHeading">{AGENTS.title}</p>
           {renderToolLinks(AGENTS)}
         </div>
         <div id="field">
-          <h4>{HOMEOWNERS.title}</h4>
+          <p className="footerHeading">{HOMEOWNERS.title}</p>
           {renderToolLinks(HOMEOWNERS)}
         </div>
       </div>

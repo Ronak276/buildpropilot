@@ -2,7 +2,7 @@
 
 export const HERO = {
   label: 'Contractor onboarding for homeowners',
-  title: ['Know who is', 'at your door.'],
+  title: ['Check contractor license,', 'insurance and contract'],
   text: 'Invite your contractor, collect their documents and see that the names match before work starts. You also get a reminder before their insurance runs out.',
 };
 

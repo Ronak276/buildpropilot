@@ -3,7 +3,7 @@ import { PRICE_QUESTION } from '@/config/homeownerTools';
 
 export const HERO = {
   label: 'Questions and approvals for homeowners',
-  title: ['Say yes to', 'the right tile.'],
+  title: ['Contractor questions and', 'approvals in one place'],
   text: 'Contractor questions and product samples arrive in one place, with the details you need to answer. Check first, approve once, and the order is clear to everyone.',
 };
 
